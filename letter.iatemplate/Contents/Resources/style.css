@@ -123,11 +123,11 @@ ul, ol {
     padding: 0;
     list-style: none;
 }
-li :is(ul, ol) { margin-block: 0; }
+li :is(ul, ol) { margin-block: var(--space-m); }
+li + li { margin-top: var(--space-m); }
 
 li > :is(p, pre, blockquote, table, figure) { margin-block: var(--space-m); }
 li > p:first-child { display: inline; }
-li:has(> :is(pre, blockquote, table, figure), > p + *) + li { margin-top: var(--space-l); }
 
 ol { counter-reset: ol-counter; }
 ol > li { counter-increment: ol-counter; }
