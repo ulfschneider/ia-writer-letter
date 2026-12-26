@@ -14,15 +14,20 @@
     --background: transparent;
     --code-background: #eee;
     --mark-background: yellow;
+    --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8 6.5 11.5 13 4.5' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E");
 
     font-size: 17px;
 }
 
-.night-mode {
-    --text-color: #dedede;
-    --background: #101010;
-    --code-background: #444;
-    --mark-background: #665c00;
+/* Screen only, so print always gets the light tokens */
+@media screen {
+    .night-mode {
+        --text-color: #dedede;
+        --background: #101010;
+        --code-background: #444;
+        --mark-background: #665c00;
+        --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8 6.5 11.5 13 4.5' fill='none' stroke='%23dedede' stroke-width='2.2'/%3E%3C/svg%3E");
+    }
 }
 
 /* ---------- Base ---------- */
@@ -42,7 +47,6 @@ body {
     margin: 1rem;
     max-width: 65ch;
     overflow-wrap: break-word;
-    text-decoration-thickness: 0.05em;
 }
 
 a {
@@ -65,24 +69,18 @@ h1, h2, h3, h4, h5, h6 {
 body.title h1 { font-size: larger; margin-top: 2.5cm; }
 body.title h2 { font-weight: normal; }
 
-p, dl { margin-block: var(--space-l); }
+p, dl, blockquote, figure { margin-block: var(--space-l); }
 dd { margin-left: var(--indent); }
 dd + dt { margin-top: var(--space-l); }
-
 address { font-style: normal; }
-blockquote { border-left: 2px solid currentColor; padding-inline-start: calc(var(--indent) - 2px); }
-blockquote, figure { margin-block: var(--space-l); }
 
+blockquote {
+    border-left: 2px solid;
+    padding-inline-start: calc(var(--indent) - 2px);
+}
 blockquote :is(header, footer), figcaption {
     font-family: var(--font-mono);
     font-style: normal;
-}
-blockquote :is(p, ul, ol, dl, pre, blockquote, table, figure),
-blockquote li:nth-child(n) {
-    margin-block: 0;
-}
-blockquote p + p {
-    text-indent: var(--indent);
 }
 figcaption { margin-bottom: var(--space-l); }
 figure > * + figcaption { margin-block: var(--space-l) 0; }
@@ -127,13 +125,9 @@ ul, ol {
 }
 li :is(ul, ol) { margin-block: 0; }
 
+li > :is(p, pre, blockquote, table, figure) { margin-block: var(--space-m); }
 li > p:first-child { display: inline; }
-li > :is(p, pre, blockquote, table, figure) {
-    margin-block: var(--space-m);
-}
-li:has(> :is(pre, blockquote, table, figure), > p + *) + li {
-    margin-top: var(--space-l);
-}
+li:has(> :is(pre, blockquote, table, figure), > p + *) + li { margin-top: var(--space-l); }
 
 ol { counter-reset: ol-counter; }
 ol > li { counter-increment: ol-counter; }
@@ -151,8 +145,8 @@ ol > li::before { content: counters(ol-counter, ".") ".\a0"; }
 li.task-list-item::before { content: none; }
 
 .task-list-item-checkbox {
-    font: inherit; /* without this, inputs use a smaller system size */
     --box: 1.25em; /* checkbox size */
+    font: inherit; /* without this, inputs use a smaller system size */
     appearance: none;
     -webkit-appearance: none;
     float: left;
@@ -161,23 +155,10 @@ li.task-list-item::before { content: none; }
     margin: calc((1lh - var(--box)) / 2) calc(var(--indent) - var(--box)) 0 calc(-1 * var(--indent));
     border: 0.09em solid var(--text-color);
     border-radius: 0.15em;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
 }
-
-/* The tick scales with the box */
-/* The tick is a background image: no pseudo-element needed */
-input.task-list-item-checkbox:checked {
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8 6.5 11.5 13 4.5' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E") center / 100% no-repeat;
-}
-.night-mode input.task-list-item-checkbox:checked {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8 6.5 11.5 13 4.5' fill='none' stroke='%23dedede' stroke-width='2.2'/%3E%3C/svg%3E");
-}
-@media print {
-    input.task-list-item-checkbox:checked {
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8 6.5 11.5 13 4.5' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E") !important;
-        print-color-adjust: exact;
-        -webkit-print-color-adjust: exact;
-    }
-}
+.task-list-item-checkbox:checked { background: var(--tick) center / 100% no-repeat; }
 
 /* ---------- Tables ---------- */
 table {
@@ -185,25 +166,34 @@ table {
     margin-block: var(--space-xl);
     font-size: smaller;
     font-variant-numeric: tabular-nums;
-    text-align: left;
 }
 table table { margin: 0; font-size: inherit; }
 caption { text-align: left; }
 th, td {
     padding: var(--space-s) var(--space-m);
     vertical-align: top;
-    text-align: inherit;
 }
+th:not([align]) { text-align: left; }
 thead th { vertical-align: bottom; }
 :is(th, td):first-child { padding-left: 0; }
 :is(th, td):last-child { padding-right: 0; }
+thead th { border-bottom: 1px solid; }
+th, td { overflow-wrap: anywhere; hyphens: auto; }
+caption { padding-bottom: var(--space-m); }
+tr { break-inside: avoid; }
+
+/* ---------- Blockquote content (keep after lists and tables) ---------- */
+blockquote :is(p, ul, ol, dl, pre, blockquote, table, figure),
+blockquote li:nth-child(n) {
+    margin-block: 0;
+}
+blockquote p + p { text-indent: var(--indent); }
 
 /* ---------- Footnotes ---------- */
 .footnote, .footnote-ref a, a.citation { text-decoration: none; }
 .reversefootnote { display: none; }
 .footnotes ol > li::before {
     content: counter(ol-counter);
-    vertical-align: super;
     font-size: smaller;
 }
 
@@ -230,15 +220,5 @@ address.receiver { margin: 2.5cm auto 2.5cm 0; max-width: 7.5cm; }
 }
 
 @media print {
-    :root, .night-mode {
-        --text-color: black;
-        --background: transparent;
-        --code-background: #eee;
-        --mark-background: yellow;
-    }
     body { margin: 0 3cm; font-size: 10pt; }
-    *, *::before, *::after {
-        box-shadow: none !important;
-        text-shadow: none !important;
-    }
 }
