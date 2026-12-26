@@ -183,11 +183,15 @@ caption { text-align: left; }
 th, td {
     padding: var(--space-s) var(--space-m);
     vertical-align: top;
-    text-align: inherit;
 }
 thead th { vertical-align: bottom; }
 :is(th, td):first-child { padding-left: 0; }
 :is(th, td):last-child { padding-right: 0; }
+th:not([align]) { text-align: left; }
+th, td { overflow-wrap: anywhere; hyphens: auto; }
+thead th { border-bottom: 1px solid var(--text-color); }
+caption { padding-bottom: var(--space-m); }
+tr { break-inside: avoid; }
 
 /* ---------- Footnotes ---------- */
 .footnote, .footnote-ref a, a.citation { text-decoration: none; }
