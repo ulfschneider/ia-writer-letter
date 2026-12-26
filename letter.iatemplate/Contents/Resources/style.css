@@ -70,15 +70,20 @@ dd { margin-left: var(--indent); }
 dd + dt { margin-top: var(--space-l); }
 
 address { font-style: normal; }
-blockquote { font-style: italic; }
-blockquote, figure { margin-block: var(--space-xl); }
+blockquote { border-left: 2px solid currentColor; padding-inline-start: calc(var(--indent) - 2px); }
+blockquote, figure { margin-block: var(--space-l); }
 
 blockquote :is(header, footer), figcaption {
-    font-size: smaller;
+    font-family: var(--font-mono);
     font-style: normal;
 }
-blockquote header::after,
-blockquote footer::before { content: "—"; }
+blockquote :is(p, ul, ol, dl, pre, blockquote, table, figure),
+blockquote li:nth-child(n) {
+    margin-block: 0;
+}
+blockquote p + p {
+    text-indent: var(--indent);
+}
 figcaption { margin-bottom: var(--space-l); }
 figure > * + figcaption { margin-block: var(--space-l) 0; }
 
@@ -121,15 +126,21 @@ ul, ol {
     list-style: none;
 }
 li :is(ul, ol) { margin-block: 0; }
+
 li > p:first-child { display: inline; }
-li > p { margin-block: var(--space-m); }
+li > :is(p, pre, blockquote, table, figure) {
+    margin-block: var(--space-m);
+}
+li:has(> :is(pre, blockquote, table, figure), > p + *) + li {
+    margin-top: var(--space-l);
+}
 
 ol { counter-reset: ol-counter; }
 ol > li { counter-increment: ol-counter; }
 
 ul > li::before,
 ol > li::before {
-    display: inline-block;
+    float: left; /* floated, so the space before <p> collapses */
     min-width: var(--indent);
     margin-left: calc(-1 * var(--indent));
 }
@@ -144,14 +155,12 @@ li.task-list-item::before { content: none; }
     --box: 1.25em; /* checkbox size */
     appearance: none;
     -webkit-appearance: none;
-    display: inline-block;
-    position: relative;
+    float: left;
     width: var(--box);
     height: var(--box);
-    margin: 0 calc(var(--indent) - var(--box) - 0.25em) 0 calc(-1 * var(--indent));
+    margin: calc((1lh - var(--box)) / 2) calc(var(--indent) - var(--box)) 0 calc(-1 * var(--indent));
     border: 0.09em solid var(--text-color);
     border-radius: 0.15em;
-    vertical-align: -0.28em;
 }
 
 /* The tick scales with the box */
@@ -183,15 +192,11 @@ caption { text-align: left; }
 th, td {
     padding: var(--space-s) var(--space-m);
     vertical-align: top;
+    text-align: inherit;
 }
 thead th { vertical-align: bottom; }
 :is(th, td):first-child { padding-left: 0; }
 :is(th, td):last-child { padding-right: 0; }
-th:not([align]) { text-align: left; }
-th, td { overflow-wrap: anywhere; hyphens: auto; }
-thead th { border-bottom: 1px solid var(--text-color); }
-caption { padding-bottom: var(--space-m); }
-tr { break-inside: avoid; }
 
 /* ---------- Footnotes ---------- */
 .footnote, .footnote-ref a, a.citation { text-decoration: none; }
