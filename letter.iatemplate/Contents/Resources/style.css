@@ -1,6 +1,6 @@
 :root {
     --line-height: 1.62;
-    --vertical-rhythm: 1rem;
+    --vertical-rhythm: 1lh;
     --horizontal-rhythm: calc(var(--line-height) * 1rem);
     --space-1: calc(var(--vertical-rhythm) * var(--line-height));
     --space-2: calc(var(--space-1) * var(--line-height));
@@ -37,7 +37,7 @@
 .letter-head {
     display: flex;
     flex-direction: row-reverse;
-    margin-bottom: 1cm;
+    margin-bottom: 1lh;
 }
 
 .letter-head a {
