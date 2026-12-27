@@ -1,7 +1,7 @@
 /* ---------- Tokens ---------- */
 :root {
     --line-height: 1.62;
-    --indent: 1.62rem;
+    --indent: 2rem;
     --space-s: 0.25lh;
     --space-m: 0.5lh;
     --space-l: 1lh;
@@ -60,11 +60,22 @@ img + img { margin-top: var(--space-l); }
 
 /* ---------- Text ---------- */
 h1, h2, h3, h4, h5, h6 {
+    --keep: 4lh; /* room required below a heading to keep the heading connected to the following text line */
     font-size: inherit;
     line-height: inherit;
     margin-block: var(--space-xl) var(--space-l);
+    break-inside: avoid;
+    page-break-inside: avoid;
+    break-after: avoid;
+    page-break-after: avoid;
 }
 :is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) { margin-top: var(--space-l); }
+:is(h1, h2, h3, h4, h5, h6)::after {
+    content: ""; /* let a page break not split the heading from the direct following text line */
+    display: block;
+    height: var(--keep);
+    margin-bottom: calc(-1 * var(--keep)); /* take the space back */
+}
 
 body.title h1 { font-size: larger; margin-top: 2.5cm; }
 body.title h2 { font-weight: normal; }
@@ -119,8 +130,8 @@ kbd, .kbd {
 /* ---------- Lists ---------- */
 ul, ol {
     margin-block: var(--space-l);
-    margin-left: var(--indent);
-    padding: 0;
+    margin-left: 0;
+    padding: 0 0 0 var(--indent);
     list-style: none;
 }
 li :is(ul, ol) { margin-block: var(--space-m); }
