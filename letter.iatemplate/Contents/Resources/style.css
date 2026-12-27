@@ -16,7 +16,7 @@
     --mark-background: yellow;
     --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8 6.5 11.5 13 4.5' fill='none' stroke='black' stroke-width='2.2'/%3E%3C/svg%3E");
 
-    font-size: 17px;
+    font-size: 106.25%;
 }
 
 /* Screen only, so print always gets the light tokens */
@@ -201,6 +201,7 @@ blockquote li:nth-child(n) {
     margin-block: 0;
 }
 blockquote p + p { text-indent: var(--indent); }
+cite { font-style: normal; font-weight: bold;}
 
 /* ---------- Footnotes ---------- */
 .footnote, .footnote-ref a, a.citation { text-decoration: none; }
