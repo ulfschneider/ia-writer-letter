@@ -68,6 +68,7 @@ h1, h2, h3, h4, h5, h6 {
     page-break-inside: avoid;
     break-after: avoid;
     page-break-after: avoid;
+    font-weight: bold;
 }
 :is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) { margin-top: var(--space-l); }
 :is(h1, h2, h3, h4, h5, h6)::after {
@@ -83,6 +84,7 @@ body.title h2 { font-weight: normal; }
 p, dl, blockquote, figure { margin-block: var(--space-l); }
 dd { margin-left: var(--indent); }
 dd + dt { margin-top: var(--space-l); }
+dt { font-weight: bold; }
 address { font-style: normal; }
 
 blockquote {
