@@ -1,6 +1,6 @@
 <figure>
 <img src="/img/ia-writer-letter-editor-print-aside.webp" alt="The iA Writer editor and a formatted letter side by side.">
-<figcaption><em>Letter</em> is a <a href="https://ia.net/downloads#templates">iA Writer template</a> to create letters with correctly positioned address fields.</figcaption>
+<figcaption>Letter is an <a href="https://ia.net/downloads#templates"">iA Writer template</a> for letters with properly positioned address fields. It also has styling for long text, making it suitable for general purpose writing.
 </figure>
 
 ## Install
