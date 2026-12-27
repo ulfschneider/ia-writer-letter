@@ -61,8 +61,6 @@ img + img { margin-top: var(--space-l); }
 /* ---------- Text ---------- */
 h1, h2, h3, h4, h5, h6 {
     --keep: 4lh; /* room required below a heading to keep the heading connected to the following text line */
-    font-size: inherit;
-    line-height: inherit;
     margin-block: var(--space-xl) var(--space-l);
     break-inside: avoid;
     page-break-inside: avoid;
