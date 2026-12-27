@@ -178,21 +178,26 @@ table {
     margin-block: var(--space-xl);
     font-size: smaller;
     font-variant-numeric: tabular-nums;
+    border-collapse: collapse;
+    border-block-style: solid;
+    border-block-width: 1px;
+    border-color: currentColor;
 }
 table table { margin: 0; font-size: inherit; }
-caption { text-align: left; }
+caption { text-align: inherit; text-wrap: pretty; }
 th, td {
     padding: var(--space-s) var(--space-m);
     vertical-align: top;
 }
-th:not([align]) { text-align: left; }
-thead th { vertical-align: bottom; }
+th:not([align]) { text-align: inherit; }
+thead :is(th,td) { vertical-align: bottom; }
 :is(th, td):first-child { padding-left: 0; }
 :is(th, td):last-child { padding-right: 0; }
-thead th { border-bottom: 1px solid; }
-th, td { overflow-wrap: anywhere; hyphens: auto; }
+th { font-weight: bold; }
+td { font-weight: normal; }
+th, td { overflow-wrap: normal; word-break: normal; hyphens: auto; vertical-align: baseline; }
 caption { padding-bottom: var(--space-m); }
-tr { break-inside: avoid; }
+tr { break-inside: avoid; border-bottom: .5px solid currentColor; }
 
 /* ---------- Blockquote content (keep after lists and tables) ---------- */
 blockquote :is(p, ul, ol, dl, pre, blockquote, table, figure),
