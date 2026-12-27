@@ -86,6 +86,7 @@ dt { font-weight: bold; }
 address { font-style: normal; }
 
 blockquote {
+    font-style: italic;
     border-left: 2px solid;
     padding-inline-start: calc(var(--indent) - 2px);
 }
