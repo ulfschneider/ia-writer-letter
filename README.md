@@ -51,6 +51,27 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 - At the bottom of the preview pane select the template to use. Select **Letter**.
 - The selected template will be used for the printing of the text.
 
+## Changelog
+
+### Version 2026-12-28
+
+- avoid an empty last page when printing
+- fix a bug that made headings larger than the text
+- align vertical spacing to the line height of the text, with headings closer to their text and less space around tables
+- align the spacing of definition lists with other lists
+
+### Version 2026-12-27
+
+- avoid page breaks splitting headings from following text lines
+- updated definition-list syntax examples to comply with iA Writer's stricter rules
+- fix a bug and improve checklist-rendering
+- improve table styling
+- fix a bug in ordered list rendering
+
+### Version 2026-04-04
+
+- correct the iA Quattro font reference for printing
+
 ## Issues
 
 Please file issues on the [GitHub page](https://github.com/ulfschneider/ia-writer-letter/issues) of _Letter._
