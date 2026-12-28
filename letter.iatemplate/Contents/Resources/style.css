@@ -231,6 +231,14 @@ blockquote li:nth-child(n) {
 blockquote p + p { text-indent: var(--indent); }
 cite { font-style: normal; font-weight: bold;}
 
+/* ---------- End of document ---------- */
+/* No space below the very last element, also when it is nested.
+Otherwise that space alone can create an empty last page in print.
+Scripts and styles do not count as elements here, because they are invisible. */
+body:not(.title, .header, .footer) :nth-last-child(1 of :not(script, style)):not(body :not(:nth-last-child(1 of :not(script, style))) *) {
+    margin-bottom: 0;
+}
+
 /* ---------- Footnotes ---------- */
 .footnote, .footnote-ref a, a.citation { text-decoration: none; }
 .reversefootnote { display: none; }
