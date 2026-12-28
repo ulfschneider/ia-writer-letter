@@ -1,11 +1,19 @@
 /* ---------- Tokens ---------- */
+/* One line of body text, whatever the font size of the element using it.
+Registered, so that 1lh is resolved on body and inherited as a fixed length. */
+@property --text-line {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 26px;
+}
+
 :root {
     --line-height: 1.62;
     --indent: 2rem;
-    --space-s: 0.25lh;
-    --space-m: 0.5lh;
-    --space-l: 1lh;
-    --space-xl: 2.62lh;
+
+    /* one line and half a line of the element's own text */
+    --flow-space: 1lh;
+    --list-space: 0.5lh;
 
     --font-text: "iA Writer Quattro", iAWriterQuattroS-Regular, sans-serif;
     --font-mono: "iA Writer Mono", monospace;
@@ -42,6 +50,13 @@
 }
 
 body {
+    /* The flow scale, in eighths of a line of body text (Fibonacci) */
+    --text-line: 1lh;
+    --flow-base: calc(5 / 8 * var(--text-line));
+    --flow-lg: calc(13 / 8 * var(--text-line));
+    --flow-xl: calc(21 / 8 * var(--text-line));
+    --heading-space: var(--flow-base); /* below headings, close to their text */
+
     font-family: var(--font-text);
     line-height: var(--line-height);
     margin: 1rem;
@@ -56,19 +71,23 @@ a {
 }
 
 img { max-width: 100%; height: auto; }
-img + img { margin-top: var(--space-l); }
+img + img { margin-top: var(--flow-space); }
 
 /* ---------- Text ---------- */
 h1, h2, h3, h4, h5, h6 {
     --keep: 4lh; /* room required below a heading to keep the heading connected to the following text line */
-    margin-block: var(--space-xl) var(--space-l);
+    margin-block: var(--flow-lg) var(--heading-space);
     break-inside: avoid;
     page-break-inside: avoid;
     break-after: avoid;
     page-break-after: avoid;
     font-weight: bold;
 }
-:is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) { margin-top: var(--space-l); }
+h1, h2 { margin-top: var(--flow-xl); }
+/* a heading directly below another one belongs to it */
+:is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) { margin-top: 0; }
+/* text blocks start close to their heading */
+:is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol, dl, blockquote, pre) { margin-top: 0; }
 :is(h1, h2, h3, h4, h5, h6)::after {
     content: ""; /* let a page break not split the heading from the direct following text line */
     display: block;
@@ -79,10 +98,10 @@ h1, h2, h3, h4, h5, h6 {
 body.title h1 { font-size: larger; margin-top: 2.5cm; }
 body.title h2 { font-weight: normal; }
 
-p, dl, blockquote, figure { margin-block: var(--space-l); }
+p, dl, blockquote, figure, pre { margin-block: var(--flow-space); }
 dd { margin-left: var(--indent); }
-dt + dd, dd + dt, dd + dd { margin-top: var(--space-m); } /* same spacing as other lists */
-dd > :is(p, pre, blockquote, table, figure, dl, ol, ul) { margin-block: var(--space-m); }
+dt + dd, dd + dt, dd + dd { margin-top: var(--list-space); } /* same spacing as other lists */
+dd > :is(p, pre, blockquote, table, figure, dl, ol, ul) { margin-block: var(--list-space); }
 dd > :is(p, figure):first-child { margin-top: 0; }
 dd > :is(p, figure):last-child { margin-bottom: 0; }
 dt { font-weight: bold; }
@@ -97,8 +116,8 @@ blockquote :is(header, footer), figcaption {
     font-family: var(--font-mono);
     font-style: normal;
 }
-figcaption { margin-bottom: var(--space-l); }
-figure > * + figcaption { margin-block: var(--space-l) 0; }
+figcaption { margin-bottom: var(--flow-space); }
+figure > * + figcaption { margin-block: var(--flow-space) 0; }
 
 /* Quote marks follow the lang attribute, e.g. <html lang="de"> */
 q { quotes: auto; font-style: italic; }
@@ -106,7 +125,7 @@ q { quotes: auto; font-style: italic; }
 hr {
     border: 0;
     text-align: center;
-    margin-block: var(--space-xl);
+    margin-block: var(--flow-xl);
 }
 hr::after { content: "·\a0\a0\a0·\a0\a0\a0·"; }
 
@@ -133,15 +152,15 @@ kbd, .kbd {
 
 /* ---------- Lists ---------- */
 ul, ol {
-    margin-block: var(--space-l);
+    margin-block: var(--flow-space);
     margin-left: 0;
     padding: 0 0 0 var(--indent);
     list-style: none;
 }
-li :is(ul, ol) { margin-block: var(--space-m); }
-li + li { margin-top: var(--space-m); }
+li :is(ul, ol) { margin-block: var(--list-space); }
+li + li { margin-top: var(--list-space); }
 
-li > :is(p, pre, blockquote, table, figure, dl) { margin-block: var(--space-m); }
+li > :is(p, pre, blockquote, table, figure, dl) { margin-block: var(--list-space); }
 li > p:first-child { display: inline; }
 
 ol { counter-reset: ol-counter; }
@@ -178,7 +197,7 @@ li.task-list-item::before { content: none; }
 /* ---------- Tables ---------- */
 table {
     border-collapse: collapse;
-    margin-block: var(--space-xl);
+    margin-block: var(--flow-lg);
     font-size: smaller;
     font-variant-numeric: tabular-nums;
     border-collapse: collapse;
@@ -189,7 +208,7 @@ table {
 table table { margin: 0; font-size: inherit; }
 caption { text-align: inherit; text-wrap: pretty; }
 th, td {
-    padding: var(--space-s) var(--space-m);
+    padding: 0.25lh 0.5lh;
     vertical-align: top;
 }
 th:not([align]) { text-align: inherit; }
@@ -199,7 +218,7 @@ thead :is(th,td) { vertical-align: bottom; }
 th { font-weight: bold; }
 td { font-weight: normal; }
 th, td { overflow-wrap: normal; word-break: normal; hyphens: auto; vertical-align: baseline; }
-caption { padding-bottom: var(--space-m); }
+caption { padding-bottom: var(--list-space); }
 tr { break-inside: avoid; border-bottom: .5px solid currentColor; }
 
 /* ---------- Blockquote content (keep after lists and tables) ---------- */
@@ -223,12 +242,12 @@ cite { font-style: normal; font-weight: bold;}
 .letter-head {
     display: flex;
     flex-direction: row-reverse;
-    margin-bottom: var(--space-l);
+    margin-bottom: var(--flow-space);
 }
 .letter-head a { text-decoration: none; }
 .sender-and-date { margin-left: 2.5cm; max-width: 6cm; }
 .sender-and-date * { display: block; }
-.sender-and-date * + time { margin-top: var(--space-l); }
+.sender-and-date * + time { margin-top: var(--flow-space); }
 address.receiver { margin: 2.5cm auto 2.5cm 0; max-width: 7.5cm; }
 
 .header { text-align: left; }
