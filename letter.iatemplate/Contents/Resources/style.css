@@ -81,7 +81,10 @@ body.title h2 { font-weight: normal; }
 
 p, dl, blockquote, figure { margin-block: var(--space-l); }
 dd { margin-left: var(--indent); }
-dd + dt { margin-top: var(--space-l); }
+dt + dd, dd + dt, dd + dd { margin-top: var(--space-m); } /* same spacing as other lists */
+dd > :is(p, pre, blockquote, table, figure, dl, ol, ul) { margin-block: var(--space-m); }
+dd > :is(p, figure):first-child { margin-top: 0; }
+dd > :is(p, figure):last-child { margin-bottom: 0; }
 dt { font-weight: bold; }
 address { font-style: normal; }
 
@@ -138,7 +141,7 @@ ul, ol {
 li :is(ul, ol) { margin-block: var(--space-m); }
 li + li { margin-top: var(--space-m); }
 
-li > :is(p, pre, blockquote, table, figure) { margin-block: var(--space-m); }
+li > :is(p, pre, blockquote, table, figure, dl) { margin-block: var(--space-m); }
 li > p:first-child { display: inline; }
 
 ol { counter-reset: ol-counter; }
@@ -201,6 +204,7 @@ tr { break-inside: avoid; border-bottom: .5px solid currentColor; }
 
 /* ---------- Blockquote content (keep after lists and tables) ---------- */
 blockquote :is(p, ul, ol, dl, pre, blockquote, table, figure),
+blockquote :is(dt, dd),
 blockquote li:nth-child(n) {
     margin-block: 0;
 }
