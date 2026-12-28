@@ -81,6 +81,7 @@ h1, h2, h3, h4, h5, h6 {
     page-break-inside: avoid;
     break-after: avoid;
     page-break-after: avoid;
+    font-size: inherit; /* all headings have the size of the text */
     font-weight: bold;
 }
 h1, h2 { margin-top: var(--flow-xl); }
