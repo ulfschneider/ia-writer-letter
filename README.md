@@ -68,7 +68,7 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 - keep short tables on one page, together with their heading
 - print the background of highlighted text and code
 - keep the distance between lines with footnote numbers, and show the numbers of footnotes in the size of their text
-- derive vertical spacing from the golden ratio, with more space around figures, between list items, and below headings
+- derive vertical spacing from the golden ratio, with more space around figures and below headings
 - set terms in definition lists apart from the previous definition
 - give paragraphs in quotes the same spacing as in the text
 - show separators as three asterisks in the color of the text

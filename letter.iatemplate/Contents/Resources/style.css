@@ -99,9 +99,9 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
 }
 
 body {
-    /* The flow scale, in eighths of a line of body text (Fibonacci) */
+    /* The flow scale: half a line of body text, one line, and the steps of the golden ratio */
     --text-line: 1lh;
-    --flow-sm: calc(var(--text-line) / var(--golden)); /* 0.62 lines, for lists and captions */
+    --flow-sm: calc(var(--text-line) / 2); /* half a line, for lists and captions */
     --flow-lg: calc(var(--text-line) * var(--golden)); /* 1.62 lines */
     --flow-xl: calc(var(--text-line) * pow(var(--golden), 2)); /* 2.62 lines */
 
