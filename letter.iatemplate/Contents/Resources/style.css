@@ -6,6 +6,12 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
     inherits: true;
     initial-value: 26px;
 }
+/* Registered for the same reason: 1em is the font size of body everywhere */
+@property --indent {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 42px;
+}
 
 :root {
     --line-height: 1.62;
@@ -70,8 +76,8 @@ body {
     --flow-xl: calc(21 / 8 * var(--text-line));
     --heading-space: var(--flow-base); /* below headings, close to their text */
 
-    /* Golden ratio squared, times the font size of the text. Wide enough for "10." */
-    --indent: calc(var(--line-height) * var(--text-line));
+    /* The line height is the golden ratio, the indent is its square. Wide enough for "10." */
+    --indent: calc(pow(var(--line-height), 2) * 1em);
 
     font-family: var(--font-text);
     line-height: var(--line-height);
