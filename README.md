@@ -64,6 +64,7 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 - keep long receiver lines inside the window of the envelope
 - derive the indentation of lists and quotes from the line height, so that list numbers with two digits fit
 - avoid page breaks between two headings in a row
+- avoid that a wide table shrinks the whole letter in print, and moves the receiver out of the window
 - keep short tables on one page, together with their heading
 - print the background of highlighted text and code
 - keep the distance between lines with footnote numbers, and show the numbers of footnotes in the size of their text

@@ -41,10 +41,14 @@ final class Browser: NSObject, WKNavigationDelegate {
         web.navigationDelegate = self
     }
 
+    /// The width of the preview while the page is loaded
+    var width = 595.0
+
     func open(_ page: String) async throws {
         let url = URL(string: "test/" + page, relativeTo: folder)!.absoluteURL
         // Access to everything, because the fonts are in the iA Writer app
         let all = URL(fileURLWithPath: "/")
+        web.setFrameSize(NSSize(width: width, height: 842))
         try await withCheckedThrowingContinuation { loaded = $0; web.loadFileURL(url, allowingReadAccessTo: all) }
         try await waitForFonts()
     }
@@ -96,6 +100,7 @@ final class Browser: NSObject, WKNavigationDelegate {
         info.jobDisposition = .save
         info.dictionary()[NSPrintInfo.AttributeKey.jobSavingURL] = file
 
+        web.setFrameSize(NSSize(width: 595, height: 842))
         let operation = web.printOperation(with: info)
         operation.showsPrintPanel = false
         operation.showsProgressPanel = false
@@ -226,6 +231,22 @@ func run(_ browser: Browser) async -> Bool {
         let letter = try await browser.pdf("address.html?12")
         let last = try position("Receiver 12", in: letter), text = try position("Dear Ernie", in: letter)
         try check(last.maxY < text.minY, "the address ends at \(last.maxY), the text starts at \(text.minY)")
+    }
+    await test("a wide table does not shrink the letter") {
+        let normal = try position("Receiver 1", in: try await browser.pdf("address.html?3"))
+        for count in [30, 45, 50, 52, 54, 56, 58, 60, 62, 64, 66, 70, 80, 200] {
+            let place = try position("Receiver 1", in: try await browser.pdf("address.html?3,\(count)"))
+            try check(abs(place.minY - normal.minY) < 0.1 && abs(place.height - normal.height) < 0.01,
+                      "with a word of \(count) letters, the receiver is at \(place) instead of \(normal)")
+        }
+    }
+    await test("a table that fits does not break words, whatever the width of the preview") {
+        for width in [300.0, 595, 1200] {
+            browser.width = width
+            defer { browser.width = 595 }
+            let text = pages(try await browser.pdf("address.html?3,text")).flatMap(lines).joined(separator: " ")
+            try check(text.contains("Lanterns") && text.contains("14.70"), "a word is broken with a preview of \(width) px")
+        }
     }
     await test("sender and date are at the right, with the sender above the receiver") {
         let letter = try await browser.pdf("sample-letter.html")

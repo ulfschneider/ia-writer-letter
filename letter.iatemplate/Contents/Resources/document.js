@@ -109,8 +109,32 @@ window.addEventListener('load', function () {
         }
     }
 
+    //A table that does not fit the text column would shrink the whole letter in print,
+    //and the receiver would leave the window of the envelope. Mark such tables, so that
+    //their words can break. Compare with the maximum width of the text and not with
+    //the current one, because the preview can be narrower than the paper.
+    const markWideTables = function () {
+        const body = document.body;
+        const textWidth = parseFloat(getComputedStyle(body).maxWidth);
+        for (const table of document.querySelectorAll('table:not(table table)')) {
+            const parent = table.parentElement;
+            const style = getComputedStyle(parent);
+            const parentWidth = parent.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight);
+            const indent = body.clientWidth - parentWidth;
+
+            table.classList.remove('wide-table');
+            table.style.width = 'min-content';
+            const isWide = table.offsetWidth > textWidth - indent;
+            table.style.width = '';
+            table.classList.toggle('wide-table', isWide);
+        }
+    }
+
     document.body.addEventListener('ia-writer-change', function () {
         insertLetterHead();
         groupTablesWithHeadings();
+        markWideTables();
+        //Measure again with the final fonts
+        document.fonts.ready.then(markWideTables);
     })
 })

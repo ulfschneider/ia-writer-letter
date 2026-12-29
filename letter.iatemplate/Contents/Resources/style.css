@@ -281,7 +281,6 @@ table {
     border-collapse: collapse;
     font-size: smaller;
     font-variant-numeric: tabular-nums;
-    border-collapse: collapse;
     border-block-style: solid;
     border-block-width: 1px;
     border-color: currentColor;
@@ -292,7 +291,6 @@ table table { font-size: inherit; }
 caption { text-align: inherit; text-wrap: pretty; }
 th, td {
     padding: 0.25lh 0.5lh;
-    vertical-align: top;
 }
 th:not([align]) { text-align: inherit; }
 thead :is(th,td) { vertical-align: bottom; }
@@ -301,6 +299,7 @@ thead :is(th,td) { vertical-align: bottom; }
 th { font-weight: bold; }
 td { font-weight: normal; }
 th, td { overflow-wrap: normal; word-break: normal; hyphens: auto; vertical-align: baseline; }
+.wide-table :is(th, td) { overflow-wrap: anywhere; } /* set by document.js, when a table does not fit */
 caption { padding-block-end: var(--list-space); }
 tr { break-inside: avoid; border-block-end: .5px solid currentColor; }
 
