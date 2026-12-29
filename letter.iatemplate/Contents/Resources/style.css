@@ -220,7 +220,7 @@ sup, sub { line-height: 0; }
 kbd, .kbd {
     font-family: var(--font-keys);
     line-height: 0; /* keep the distance between lines */
-    border: 0.5px solid; /* like the lines of tables */
+    border: 1px solid;
     border-radius: var(--box-radius);
     padding-inline: 0.2em;
     white-space: nowrap;

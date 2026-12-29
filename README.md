@@ -68,7 +68,7 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 - print the background of highlighted text and code
 - keep the distance between lines with footnote numbers, and show the numbers of footnotes in the size of their text
 - show separators as three asterisks in the color of the text
-- show keys in the system font, which has all key symbols, centered in a box with a fine border
+- show keys in the system font, which has all key symbols, centered in their box
 - reduce the bottom margin to the size of the top margin, for more text on a page
 
 ### Version 2026-12-28
