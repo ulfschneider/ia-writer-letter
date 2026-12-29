@@ -14,6 +14,8 @@ Open them in a browser, preferably Safari, because iA Writer uses the same engin
 
 The pages load the _iA Writer Quattro_ and _iA Writer Mono_ typefaces from the iA Writer app in your Applications folder. Without the app, other fonts are used.
 
+The painting in `elements.html` is [The Monet Family in Their Garden at Argenteuil](https://www.metmuseum.org/art/collection/search/436965) by Édouard Manet, 1874. The Metropolitan Museum of Art offers the photo as public domain (CC0). `garden.jpg` is a cropped, smaller copy.
+
 ## Run all tests
 
 ```sh
