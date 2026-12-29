@@ -15,12 +15,12 @@
 See below a markdown-formatted letter, as you write it in the iA Writer editor, with indication for the _sender-address,_ the _receiver-address,_ and the _date_ of writing.
 
 ```markdown
-@sender
+@from
 : Lucy Letter
 : 27 Writing Avenue
 : 12345 Garden Town
 
-@receiver
+@to
 : Ernie English
 : 78 Reading Lane
 : 34567 Read City
@@ -58,12 +58,12 @@ The position of the receiver and the folding follow form B of [DIN 5008](https:/
 Indicate the sender, recipient, and date of writing with the following syntax in the iA Writer editor. Please mind the _empty lines before and after each data entry._
 
 ```markdown
-@sender
+@from
 : Lucy Letter
 : 27 Writing Avenue
 : 12345 Garden Town
 
-@receiver
+@to
 : Ernie English
 : 78 Reading Lane
 : 34567 Read City
@@ -72,8 +72,8 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 : April 15, 2021
 ```
 
-- Instead of the `@sender` keyword, `@from` can be used as well.
-- Instead of the `@receiver` keyword, `@recipient` and `@to` can be used alternatively.
+- Instead of the `@from` keyword, `@sender` can be used as well.
+- Instead of the `@to` keyword, `@receiver` and `@recipient` can be used alternatively.
 
 ## Use
 
