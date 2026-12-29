@@ -64,6 +64,7 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
 
     --font-text: "iA Writer Quattro", iAWriterQuattroS-Regular, sans-serif;
     --font-mono: "iA Writer Mono", monospace;
+    --font-keys: system-ui, sans-serif; /* has the symbols of the keys, like ⌘ and ⇧ */
 
     /* checkboxes and keys */
     --box-border: 0.09em solid;
@@ -219,12 +220,19 @@ pre, code, mark, .mark {
 sup, sub { line-height: 0; }
 
 kbd, .kbd {
-    font-family: var(--font-mono);
+    font-family: var(--font-keys);
+    line-height: 0; /* keep the distance between lines */
     border: var(--box-border);
     border-radius: var(--box-radius);
-    padding-block: 0.14em 0; /* the font has less space above capitals than below, this centers them */
     padding-inline: 0.2em;
     white-space: nowrap;
+}
+/* Measure the box from the capitals to the baseline, which centers them with any font */
+@supports (text-box: trim-both cap alphabetic) {
+    kbd, .kbd {
+        text-box: trim-both cap alphabetic;
+        padding-block: 0.25em;
+    }
 }
 
 /* ---------- Lists ---------- */
