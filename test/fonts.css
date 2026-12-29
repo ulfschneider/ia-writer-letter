@@ -1,5 +1,6 @@
 /* The fonts of the installed iA Writer app, under the names the template uses.
-Only iA Writer itself can see them, so the test pages have to load them. */
+The template loads them from ia-writer-font://, which only works inside of iA Writer.
+In a browser, the test pages load the same files with these declarations. */
 @font-face {
     font-family: "iA Writer Quattro";
     font-weight: 400 700;

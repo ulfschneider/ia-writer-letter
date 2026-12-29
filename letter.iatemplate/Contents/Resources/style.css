@@ -1,3 +1,31 @@
+/* ---------- Fonts ---------- */
+/* Loaded from iA Writer, so they do not have to be installed.
+Installed fonts are only the fallback. */
+@font-face {
+    font-family: "iA Writer Quattro";
+    font-weight: 400 700;
+    font-style: normal;
+    src: url("ia-writer-font://iAWriterQuattro.ttf"), local("iA Writer Quattro");
+}
+@font-face {
+    font-family: "iA Writer Quattro";
+    font-weight: 400 700;
+    font-style: italic;
+    src: url("ia-writer-font://iAWriterQuattro-Italic.ttf"), local("iA Writer Quattro Italic");
+}
+@font-face {
+    font-family: "iA Writer Mono";
+    font-weight: 400 700;
+    font-style: normal;
+    src: url("ia-writer-font://iAWriterMono.ttf"), local("iA Writer Mono");
+}
+@font-face {
+    font-family: "iA Writer Mono";
+    font-weight: 400 700;
+    font-style: italic;
+    src: url("ia-writer-font://iAWriterMono-Italic.ttf"), local("iA Writer Mono Italic");
+}
+
 /* ---------- Tokens ---------- */
 /* One line of body text, whatever the font size of the element using it.
 Registered, so that 1lh is resolved on body and inherited as a fixed length. */

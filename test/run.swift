@@ -4,9 +4,27 @@ import AppKit
 import PDFKit
 import WebKit
 
+/// Answers addresses like ia-writer-font://iAWriterMono.ttf from the installed app, as iA Writer does
+final class FontHandler: NSObject, WKURLSchemeHandler {
+    private let folder = URL(fileURLWithPath: "/Applications/iA Writer.app/Contents/Resources/Fonts/Core-Variable")
+
+    func webView(_ web: WKWebView, start task: WKURLSchemeTask) {
+        let url = task.request.url!, name = url.absoluteString.components(separatedBy: "://")[1]
+        let files = FileManager.default.enumerator(at: folder, includingPropertiesForKeys: nil)?.compactMap { $0 as? URL } ?? []
+        guard let file = files.first(where: { $0.lastPathComponent == name }), let data = try? Data(contentsOf: file) else {
+            return task.didFailWithError(URLError(.fileDoesNotExist))
+        }
+        let headers = ["Content-Type": "font/ttf", "Access-Control-Allow-Origin": "*"]
+        task.didReceive(HTTPURLResponse(url: url, statusCode: 200, httpVersion: nil, headerFields: headers)!)
+        task.didReceive(data)
+        task.didFinish()
+    }
+    func webView(_ web: WKWebView, stop task: WKURLSchemeTask) {}
+}
+
 @MainActor
 final class Browser: NSObject, WKNavigationDelegate {
-    private let web = WKWebView(frame: NSRect(x: 0, y: 0, width: 595, height: 842))
+    private let web: WKWebView
     private let window: NSWindow
     private let folder: URL // the repository
     private var loaded: CheckedContinuation<Void, Error>?
@@ -14,6 +32,9 @@ final class Browser: NSObject, WKNavigationDelegate {
 
     init(folder: URL) {
         self.folder = folder
+        let configuration = WKWebViewConfiguration()
+        configuration.setURLSchemeHandler(FontHandler(), forURLScheme: "ia-writer-font")
+        web = WKWebView(frame: NSRect(x: 0, y: 0, width: 595, height: 842), configuration: configuration)
         window = NSWindow(contentRect: web.frame, styleMask: .borderless, backing: .buffered, defer: false)
         super.init()
         window.contentView = web
@@ -25,10 +46,21 @@ final class Browser: NSObject, WKNavigationDelegate {
         // Access to everything, because the fonts are in the iA Writer app
         let all = URL(fileURLWithPath: "/")
         try await withCheckedThrowingContinuation { loaded = $0; web.loadFileURL(url, allowingReadAccessTo: all) }
+        try await waitForFonts()
+    }
+
+    private func waitForFonts() async throws {
         _ = try await web.callAsyncJavaScript("document.body.offsetHeight; await document.fonts.ready; return true", contentWorld: .page)
     }
 
-    /// The fonts from fonts.css the page has loaded, like "iA Writer Mono normal"
+    /// Fill the body and fire the event, as iA Writer does
+    func fill(_ html: String) async throws {
+        let script = "document.body.innerHTML = html; document.body.dispatchEvent(new Event('ia-writer-change')); return true"
+        _ = try await web.callAsyncJavaScript(script, arguments: ["html": html], contentWorld: .page)
+        try await waitForFonts()
+    }
+
+    /// The declared fonts the page has loaded, like "iA Writer Mono normal"
     func fonts() async throws -> [String] {
         let script = "[...document.fonts].filter(f => f.status == 'loaded').map(f => f.family.replaceAll('\"', '') + ' ' + f.style)"
         return try await web.evaluateJavaScript(script) as? [String] ?? []
@@ -124,10 +156,11 @@ func run(_ browser: Browser) async -> Bool {
         if report.isEmpty || report.contains("FAILED - ") { passed = false }
     } catch { print("FAILED - letter-head.html: \(error)"); passed = false }
 
-    await test("the pages use the fonts of iA Writer") {
-        try await browser.open("long-text.html")
+    await test("the template loads its fonts from iA Writer") {
+        try await browser.open("../letter.iatemplate/Contents/Resources/document.html")
+        try await browser.fill("<p>Text <em>italic</em> <strong>bold</strong> <code>code <em>italic</em></code></p>")
         let fonts = try await browser.fonts()
-        for font in ["iA Writer Quattro normal", "iA Writer Quattro italic", "iA Writer Mono normal"] {
+        for font in ["iA Writer Quattro normal", "iA Writer Quattro italic", "iA Writer Mono normal", "iA Writer Mono italic"] {
             try check(fonts.contains(font), "\(font) is not loaded. Is iA Writer in the Applications folder?")
         }
     }
