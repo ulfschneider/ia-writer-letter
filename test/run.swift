@@ -223,6 +223,14 @@ func run(_ browser: Browser) async -> Bool {
             try check(lines(page).last?.hasPrefix("Heading") == false, "page \(index + 1) ends with a heading or is empty")
         }
     }
+    await test("two headings in a row stay together with their text") {
+        for count in 24...44 {
+            let document = try await browser.pdf("full-page.html?\(count),headings")
+            for page in pages(document) {
+                try check(lines(page).last?.hasPrefix("Heading") == false, "a page ends with a heading after \(count) lines")
+            }
+        }
+    }
     await test("a full page is not followed by an empty one") {
         var counts = Set<Int>()
         for count in 36...46 {
