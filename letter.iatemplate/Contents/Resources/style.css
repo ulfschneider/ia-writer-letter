@@ -99,12 +99,22 @@ h1, h2 { margin-block-start: var(--flow-xl); }
 body.title h1 { font-size: larger; margin-block-start: 2.5cm; }
 body.title h2 { font-weight: normal; }
 
-p, dl, blockquote, figure, pre { margin-block: var(--flow-space); }
-dd { margin-inline-start: var(--indent); }
-dt + dd, dd + dt, dd + dd { margin-block-start: var(--list-space); } /* same spacing as other lists */
-dd > :is(p, pre, blockquote, table, figure, dl, ol, ul) { margin-block: var(--list-space); }
+/* ---------- Block spacing ---------- */
+/* Lists and quotes set --block-space for everything inside of them.
+Outside of them it is not set, and each block uses its own default.
+:where() lets quotes win over the lists inside of them, whatever the order of the rules. */
+:where(li, dt, dd) { --block-space: var(--list-space); }
+blockquote * { --block-space: 0; }
+
+p, ul, ol, dl, blockquote, figure, pre { margin-block: var(--block-space, var(--flow-space)); }
+table { margin-block: var(--block-space, var(--flow-lg)); }
+table table { margin: 0; }
+li + li, dt + dd, dd + dt, dd + dd { margin-block-start: var(--block-space); }
 dd > :is(p, figure):first-child { margin-block-start: 0; }
 dd > :is(p, figure):last-child { margin-block-end: 0; }
+
+/* ---------- Definition lists, quotes and figures ---------- */
+dd { margin-inline-start: var(--indent); }
 dt { font-weight: bold; }
 address { font-style: normal; }
 
@@ -117,6 +127,8 @@ blockquote :is(header, footer), figcaption {
     font-family: var(--font-mono);
     font-style: normal;
 }
+blockquote p + p { text-indent: var(--indent); }
+cite { font-style: normal; font-weight: bold; }
 figcaption { margin-block-end: var(--flow-space); }
 figure > * + figcaption { margin-block: var(--flow-space) 0; }
 
@@ -153,15 +165,10 @@ kbd, .kbd {
 
 /* ---------- Lists ---------- */
 ul, ol {
-    margin-block: var(--flow-space);
     margin-inline-start: 0;
     padding-inline-start: var(--indent);
     list-style: none;
 }
-li :is(ul, ol) { margin-block: var(--list-space); }
-li + li { margin-block-start: var(--list-space); }
-
-li > :is(p, pre, blockquote, table, figure, dl) { margin-block: var(--list-space); }
 li > p:first-child { display: inline; }
 
 ol { counter-reset: ol-counter; }
@@ -199,7 +206,6 @@ li.task-list-item::before { content: none; }
 /* ---------- Tables ---------- */
 table {
     border-collapse: collapse;
-    margin-block: var(--flow-lg);
     font-size: smaller;
     font-variant-numeric: tabular-nums;
     border-collapse: collapse;
@@ -207,7 +213,7 @@ table {
     border-block-width: 1px;
     border-color: currentColor;
 }
-table table { margin: 0; font-size: inherit; }
+table table { font-size: inherit; }
 caption { text-align: inherit; text-wrap: pretty; }
 th, td {
     padding: 0.25lh 0.5lh;
@@ -222,15 +228,6 @@ td { font-weight: normal; }
 th, td { overflow-wrap: normal; word-break: normal; hyphens: auto; vertical-align: baseline; }
 caption { padding-block-end: var(--list-space); }
 tr { break-inside: avoid; border-block-end: .5px solid currentColor; }
-
-/* ---------- Blockquote content (keep after lists and tables) ---------- */
-blockquote :is(p, ul, ol, dl, pre, blockquote, table, figure),
-blockquote :is(dt, dd),
-blockquote li:nth-child(n) {
-    margin-block: 0;
-}
-blockquote p + p { text-indent: var(--indent); }
-cite { font-style: normal; font-weight: bold;}
 
 /* ---------- End of document ---------- */
 /* No space below the very last element, also when it is nested.
