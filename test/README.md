@@ -1,0 +1,21 @@
+# Tests
+
+Nothing in this folder is part of the template.
+
+## Pages to look at
+
+Open them in a browser, preferably Safari, because iA Writer uses the same engine. They use the real files of the template, so reload the page to see a change.
+
+- `sample-letter.html`: a letter with sender, receiver, and date
+- `long-text.html`: lists, quote, code, table, and many headings
+- `letter-head.html`: shows no letter, only the results of the letter head checks
+
+The _iA Writer Quattro_ typeface is only used when it is installed on your computer.
+
+## Run all tests
+
+```sh
+test/run.sh
+```
+
+This needs macOS with the Xcode command line tools. It also prints the pages to PDF and checks address positions and page breaks. The page margins are the header and footer heights from `Info.plist`, as in iA Writer.

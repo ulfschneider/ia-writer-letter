@@ -1,0 +1,157 @@
+// Runs the tests in WebKit, the engine iA Writer uses. Start it with run.sh.
+// Chrome is no replacement: it hides the page break problems tested here.
+import AppKit
+import PDFKit
+import WebKit
+
+@MainActor
+final class Browser: NSObject, WKNavigationDelegate {
+    private let web = WKWebView(frame: NSRect(x: 0, y: 0, width: 595, height: 842))
+    private let window: NSWindow
+    private let folder: URL // the repository
+    private var loaded: CheckedContinuation<Void, Error>?
+    private var printed: CheckedContinuation<Bool, Never>?
+
+    init(folder: URL) {
+        self.folder = folder
+        window = NSWindow(contentRect: web.frame, styleMask: .borderless, backing: .buffered, defer: false)
+        super.init()
+        window.contentView = web
+        web.navigationDelegate = self
+    }
+
+    func open(_ page: String) async throws {
+        let url = URL(string: "test/" + page, relativeTo: folder)!.absoluteURL
+        try await withCheckedThrowingContinuation { loaded = $0; web.loadFileURL(url, allowingReadAccessTo: folder) }
+    }
+
+    func text(_ selector: String) async throws -> String {
+        try await web.evaluateJavaScript("document.querySelector('\(selector)').textContent") as? String ?? ""
+    }
+
+    /// Print on A4, with the header and footer heights of the template as page margins
+    func pdf(_ page: String) async throws -> PDFDocument {
+        try await open(page)
+        let plist = NSDictionary(contentsOf: folder.appendingPathComponent("letter.iatemplate/Contents/Info.plist"))!
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".pdf")
+        defer { try? FileManager.default.removeItem(at: file) }
+
+        let info = NSPrintInfo()
+        info.paperSize = NSSize(width: 595.28, height: 841.89)
+        info.topMargin = plist["IATemplateHeaderHeight"] as! CGFloat
+        info.bottomMargin = plist["IATemplateFooterHeight"] as! CGFloat
+        info.leftMargin = 0
+        info.rightMargin = 0
+        info.isHorizontallyCentered = false
+        info.isVerticallyCentered = false
+        info.jobDisposition = .save
+        info.dictionary()[NSPrintInfo.AttributeKey.jobSavingURL] = file
+
+        let operation = web.printOperation(with: info)
+        operation.showsPrintPanel = false
+        operation.showsProgressPanel = false
+        operation.view?.frame = web.bounds
+        _ = await withCheckedContinuation {
+            printed = $0
+            operation.runModal(for: window, delegate: self, didRun: #selector(didPrint(_:ok:context:)), contextInfo: nil)
+        }
+        guard let data = try? Data(contentsOf: file), let document = PDFDocument(data: data) else {
+            throw Failure("could not print \(page)")
+        }
+        return document
+    }
+
+    @objc private func didPrint(_ operation: NSPrintOperation, ok: Bool, context: UnsafeMutableRawPointer?) {
+        printed?.resume(returning: ok)
+    }
+    func webView(_ web: WKWebView, didFinish navigation: WKNavigation!) { loaded?.resume(); loaded = nil }
+    func webView(_ web: WKWebView, didFail navigation: WKNavigation!, withError error: Error) {
+        loaded?.resume(throwing: error); loaded = nil
+    }
+    func webView(_ web: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+        loaded?.resume(throwing: error); loaded = nil
+    }
+}
+
+struct Failure: Error, CustomStringConvertible {
+    let description: String
+    init(_ description: String) { self.description = description }
+}
+func check(_ condition: Bool, _ message: String) throws { if !condition { throw Failure(message) } }
+
+func lines(_ page: PDFPage) -> [String] {
+    (page.string ?? "").split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
+}
+func pages(_ document: PDFDocument) -> [PDFPage] { (0..<document.pageCount).compactMap(document.page) }
+
+/// Where a text is on its page, in mm from the top left corner of the paper
+func position(_ text: String, in document: PDFDocument) throws -> CGRect {
+    guard let found = document.findString(text).first, let page = found.pages.first else { throw Failure("\(text) is missing") }
+    let mm = 25.4 / 72, box = found.bounds(for: page), paper = page.bounds(for: .mediaBox)
+    return CGRect(x: box.minX * mm, y: (paper.height - box.maxY) * mm, width: box.width * mm, height: box.height * mm)
+}
+
+@MainActor
+func run(_ browser: Browser) async -> Bool {
+    var passed = true
+    func test(_ name: String, _ body: () async throws -> Void) async {
+        do { try await body(); print("ok - \(name)") }
+        catch { print("FAILED - \(name): \(error)"); passed = false }
+    }
+
+    do {
+        try await browser.open("letter-head.html")
+        let report = try await browser.text("#report").trimmingCharacters(in: .newlines)
+        print(report)
+        if report.isEmpty || report.contains("FAILED - ") { passed = false }
+    } catch { print("FAILED - letter-head.html: \(error)"); passed = false }
+
+    await test("the sample letter fits on one page") {
+        let count = try await browser.pdf("sample-letter.html").pageCount
+        try check(count == 1, "got \(count) pages")
+    }
+    await test("the receiver is inside the window of a DIN 5008 envelope (form B)") {
+        let letter = try await browser.pdf("sample-letter.html")
+        let window = CGRect(x: 20, y: 45, width: 85, height: 45)
+        for line in ["Ernie English", "78 Reading Lane", "34567 Read City"] {
+            let place = try position(line, in: letter)
+            try check(window.contains(place), "\(line) is at \(place)")
+        }
+    }
+    await test("sender and date are at the right, with the sender above the receiver") {
+        let letter = try await browser.pdf("sample-letter.html")
+        let sender = try position("Lucy Letter", in: letter)
+        let date = try position("April 15, 2021", in: letter)
+        let receiver = try position("Ernie English", in: letter)
+        try check(sender.minX > 105 && date.minX > 105, "sender is at \(sender), date at \(date)")
+        try check(date.maxX < 210, "the date leaves the paper")
+        try check(sender.maxY < receiver.minY, "sender is at \(sender), receiver at \(receiver)")
+        try check(sender.maxY < date.minY, "sender is at \(sender), date at \(date)")
+    }
+    await test("no heading is the last line of a page") {
+        let document = try await browser.pdf("long-text.html")
+        try check(document.pageCount > 5, "the text is too short for this test")
+        for (index, page) in pages(document).enumerated() {
+            try check(lines(page).last?.hasPrefix("Heading") == false, "page \(index + 1) ends with a heading or is empty")
+        }
+    }
+    await test("a full page is not followed by an empty one") {
+        var counts = Set<Int>()
+        for count in 36...46 {
+            let document = try await browser.pdf("full-page.html?\(count)")
+            counts.insert(document.pageCount)
+            try check(!pages(document).contains { lines($0).isEmpty }, "empty page after \(count) lines")
+        }
+        try check(counts == [1, 2], "the line counts do not reach the end of the page")
+    }
+    return passed
+}
+
+setvbuf(stdout, nil, _IOLBF, 0)
+let app = NSApplication.shared
+app.setActivationPolicy(.prohibited)
+Task { @MainActor in
+    let folder = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
+    exit(await run(Browser(folder: folder)) ? 0 : 1)
+}
+app.run()

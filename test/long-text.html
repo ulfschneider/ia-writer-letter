@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Long text</title>
+    <link rel="stylesheet" media="all" href="../letter.iatemplate/Contents/Resources/style.css">
+    <script src="../letter.iatemplate/Contents/Resources/document.js"></script>
+    <script src="ia-writer.js"></script>
+</head>
+<body>
+<h1>Long text</h1>
+<p>One of each element first. Many short sections follow, so that headings reach the end of a page.</p>
+<h2>Lists</h2>
+<ul>
+<li>First item</li>
+<li><p>Item with paragraphs</p>
+<p>Second paragraph</p>
+<ol>
+<li>Nested item</li>
+<li>Nested item</li>
+</ol></li>
+</ul>
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" checked>Done</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox">Open</li>
+</ul>
+<dl>
+<dt>Term</dt>
+<dd>Meaning</dd>
+<dd>Another meaning</dd>
+</dl>
+<h2>Quote, code and table</h2>
+<blockquote>
+<p>First paragraph of a quote.</p>
+<p>Second paragraph of a quote.</p>
+</blockquote>
+<pre><code>let letter = 'code block';
+</code></pre>
+<table>
+<thead><tr><th>Item</th><th align="right">Price</th></tr></thead>
+<tbody>
+<tr><td>Paper</td><td align="right">4.50</td></tr>
+<tr><td>Stamps</td><td align="right">12.00</td></tr>
+</tbody>
+</table>
+<p>Text with <a href="https://example.com">a link</a>, <code>code</code>, <mark>a mark</mark> and <kbd>a key</kbd>.</p>
+<script>
+// Sections of different length
+for (let i = 1; i < 80; i++) {
+    document.write(`<h2>Heading ${i}</h2><p>${Array(i % 7 + 1).fill('Text').join('<br>')}</p>`);
+}
+</script>
+</body>
+</html>

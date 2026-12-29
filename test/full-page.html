@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Full page</title>
+    <link rel="stylesheet" media="all" href="../letter.iatemplate/Contents/Resources/style.css">
+    <script src="../letter.iatemplate/Contents/Resources/document.js"></script>
+    <script src="ia-writer.js"></script>
+</head>
+<body>
+<script>
+// A text with the number of lines given in the address, like full-page.html?40
+const count = Number(location.search.slice(1)) || 40;
+document.write(`<p>${Array.from({ length: count }, (_, i) => `Line ${i + 1}`).join('<br>')}</p>`);
+</script>
+</body>
+</html>
