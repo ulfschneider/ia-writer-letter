@@ -26,7 +26,8 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
     --receiver-height: 40mm; /* at least, keeps the text below the window */
     --receiver-width: 65mm; /* at most, keeps long lines inside the window */
     --sender-width: 60mm; /* at most, also for the date */
-    --sender-gap: 25mm; /* at least, between receiver and sender */
+    --sender-gap: 10mm; /* at least, between receiver and sender. Together with
+    both widths it has to fit the text column, or the browser narrows them. */
 
     --font-text: "iA Writer Quattro", iAWriterQuattroS-Regular, sans-serif;
     --font-mono: "iA Writer Mono", monospace;

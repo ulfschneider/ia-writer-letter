@@ -132,6 +132,15 @@ func run(_ browser: Browser) async -> Bool {
             try check(addressField.contains(place), "a part of the line is at \(place)")
         }
     }
+    await test("a long sender stays out of the window and does not narrow the receiver") {
+        let letter = try await browser.pdf("address.html?both")
+        for place in try positions("Sender", in: letter) {
+            try check(place.minX > addressField.maxX, "a part of the sender is at \(place)")
+        }
+        let receiver = try positions("Long", in: letter).map(\.maxX).max()!
+        let alone = try positions("Long", in: try await browser.pdf("address.html?long")).map(\.maxX).max()!
+        try check(abs(receiver - alone) < 1, "the receiver ends at \(receiver) instead of \(alone)")
+    }
     await test("the text starts below the window, at the same place for 1 to 6 receiver lines") {
         var starts = Set<Int>() // in mm
         for count in 1...6 {

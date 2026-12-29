@@ -10,14 +10,16 @@
 <body>
 <script>
 // A letter with the number of receiver lines given in the address, like address.html?6,
-// or with a single long receiver line: address.html?long
+// with a single long receiver line: address.html?long
+// or with a long line for both receiver and sender: address.html?both
 const option = location.search.slice(1) || '3';
-const receiver = option == 'long'
+const sender = option == 'both' ? 'Sender '.repeat(30) : 'Lucy Letter';
+const receiver = ['long', 'both'].includes(option)
     ? ['Long '.repeat(30)]
     : Array.from({ length: Number(option) }, (_, i) => `Receiver ${i + 1}`);
 document.write(`<dl>
 <dt>@sender</dt>
-<dd>Lucy Letter</dd>
+<dd>${sender}</dd>
 <dt>@receiver</dt>
 ${receiver.map(line => `<dd>${line}</dd>`).join('\n')}
 </dl>
