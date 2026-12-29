@@ -45,9 +45,7 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
     --golden: 1.62; /* the golden ratio: line height, indent and vertical spacing follow it */
     --line-height: var(--golden);
 
-    /* one line and half a line of the element's own text */
-    --flow-space: 1lh;
-    --list-space: 0.5lh;
+    --flow-space: 1lh; /* one line of the element's own text */
 
     /* Letter geometry, for a DIN long window envelope and DIN 5008 form B:
     the window shows 45mm to 90mm from the top and 20mm to 105mm from the left.
@@ -103,7 +101,7 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
 body {
     /* The flow scale, in eighths of a line of body text (Fibonacci) */
     --text-line: 1lh;
-    --flow-sm: calc(var(--text-line) / var(--golden)); /* 0.62 lines, for captions */
+    --flow-sm: calc(var(--text-line) / var(--golden)); /* 0.62 lines, for lists and captions */
     --flow-lg: calc(var(--text-line) * var(--golden)); /* 1.62 lines */
     --flow-xl: calc(var(--text-line) * pow(var(--golden), 2)); /* 2.62 lines */
 
@@ -129,7 +127,7 @@ img + img { margin-block-start: var(--flow-space); }
 /* ---------- Block spacing ---------- */
 /* Lists set --block-space for everything inside of them.
 Outside of them it is not set, and each block uses its own default. */
-li, dt, dd { --block-space: var(--list-space); }
+li, dt, dd { --block-space: var(--flow-sm); }
 
 p, ul, ol, dl, blockquote, pre { margin-block: var(--block-space, var(--flow-space)); }
 table, figure { margin-block: var(--block-space, var(--flow-xl)); }
