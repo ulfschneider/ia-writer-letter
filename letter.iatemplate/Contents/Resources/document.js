@@ -19,109 +19,76 @@ window.addEventListener('load', function () {
     //@receiver
     //:ee
     //
-    let addressMap = new Map();
+    const addressMap = new Map();
 
-    const loadAddress = function (s) {
-        let address = addressMap.get(s.trim());
-        return address ? address : s;
-    }
-
-
-    const formatAddress = function (s) {
-        let parts = s.split(/;|\n|<br>/);
-        let formatted = '';
-
-        parts.forEach((part, i) => {
-            let loadedAddress = loadAddress(part);
-            if (loadedAddress != part) {
-                part = formatAddress(loadedAddress);
-            }
-
-            let trimmedPart = part.trim();
-
-            if (trimmedPart) {
-                formatted += '<div>' + trimmedPart + '</div>';                
-            }
-        });
-
-        return formatted;
-    }
-
-    const extractDefinitionListContent = function (keys) {
-        let dl = document.querySelectorAll('dl');
-        let content = '';
-        let extract = false;
-        for (let l of dl) {
-            let elements = l.querySelectorAll('*');
-            for (element of elements) {
-                if (element.tagName == 'DT' && keys.includes(element.innerHTML)) {
-                    extract = true;
-                    element.remove();
-                } else if (element.tagName == 'DT') {
-                    extract = false;
-                } else if (element.tagName == 'DD' && extract) {
-                    content += '<div>' + element.innerHTML + '</div>';
+    //Take the entries for the given keys out of the document.
+    //Returns the HTML of each entry.
+    const takeEntries = function (keys) {
+        const entries = [];
+        for (const list of document.querySelectorAll('dl')) {
+            let take = false;
+            for (const element of [...list.children]) {
+                if (element.tagName == 'DT') {
+                    take = keys.includes(element.innerHTML);
+                } else if (take) {
+                    entries.push(element.innerHTML);
+                }
+                if (take) {
                     element.remove();
                 }
             }
-        }
-
-        //clean up empty dl´s
-        dl = document.querySelectorAll('dl');
-        for (l of dl) {
-            if (!l.firstChild) {
-                l.remove();
+            if (!list.firstElementChild) {
+                list.remove();
             }
         }
-        return content;
+        return entries;
     }
 
-    const insertSender = function (senderAndDate, sender) {
-        if (senderAndDate && sender) {
-            address = document.createElement('address');
-            address.classList.add('sender');
-            address.innerHTML = formatAddress(sender);
-            senderAndDate.appendChild(address);
-        }
+    //A semicolon is a line break, but not when it is part of a tag or of an entity like &amp;
+    const splitLines = function (html) {
+        return html
+            .replace(/(<[^>]*>|&#?\w+;)|;/g, (match, keep) => keep || '\n')
+            .split(/\n|<br>/)
+            .map(line => line.trim())
+            .filter(line => line);
     }
 
-    const insertDate = function (senderAndDate, date) {
-        if (senderAndDate && date) {
-            time = document.createElement('time');
-            time.innerHTML = date;
-            senderAndDate.appendChild(time);
-        }
+    const addressLines = function (entries) {
+        return entries
+            .flatMap(splitLines)
+            .flatMap(line => addressMap.has(line) ? splitLines(addressMap.get(line)) : [line]);
     }
 
-    const insertSenderAndDate = function (letterHead, sender, date) {
-        if (sender || date) {
-            let senderAndDate = document.createElement('div');
-            senderAndDate.classList.add('sender-and-date');
-            letterHead.insertAdjacentElement('afterbegin', senderAndDate);
-            insertSender(senderAndDate, sender);
-            insertDate(senderAndDate, date);
+    const createElement = function (tagName, className, lines) {
+        const element = document.createElement(tagName);
+        if (className) {
+            element.classList.add(className);
         }
-    }
-
-    const insertReceiver = function (letterHead, receiver) {
-        if (receiver) {
-            address = document.createElement('address');
-            address.classList.add('receiver');
-            address.innerHTML = formatAddress(receiver);
-            letterHead.insertAdjacentElement('beforeend', address);
-        }
+        element.innerHTML = lines.map(line => '<div>' + line + '</div>').join('');
+        return element;
     }
 
     const insertLetterHead = function () {
-        let sender = extractDefinitionListContent(FROM_KEYS);
-        let date = extractDefinitionListContent(DATE_KEYS);
-        let receiver = extractDefinitionListContent(TO_KEYS);
-        if (sender || date || receiver) {
-            letterHead = document.createElement('header');
-            letterHead.classList.add('letter-head');
-            document.body.insertAdjacentElement('afterbegin', letterHead);
-            insertSenderAndDate(letterHead, sender, date);
-            insertReceiver(letterHead, receiver);
+        const sender = addressLines(takeEntries(FROM_KEYS));
+        const date = takeEntries(DATE_KEYS);
+        const receiver = addressLines(takeEntries(TO_KEYS));
+
+        const letterHead = createElement('header', 'letter-head', []);
+        if (sender.length || date.length) {
+            const senderAndDate = createElement('div', 'sender-and-date', []);
+            if (sender.length) {
+                senderAndDate.append(createElement('address', 'sender', sender));
+            }
+            if (date.length) {
+                senderAndDate.append(createElement('time', '', date));
+            }
+            letterHead.append(senderAndDate);
+        }
+        if (receiver.length) {
+            letterHead.append(createElement('address', 'receiver', receiver));
+        }
+        if (letterHead.firstChild) {
+            document.body.prepend(letterHead);
         }
     }
 

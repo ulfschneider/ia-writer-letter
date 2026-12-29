@@ -53,6 +53,11 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 
 ## Changelog
 
+### Version 2026-12-29
+
+- fix a bug that split sender and receiver lines at an ampersand
+- remove the empty definition lists that were left in the text after building the letter head
+
 ### Version 2026-12-28
 
 - avoid an empty last page when printing

@@ -1,0 +1,78 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Letter head tests</title>
+    <script src="../letter.iatemplate/Contents/Resources/document.js"></script>
+</head>
+<body>
+<script>
+// Open this file in a browser, or run test/run.sh.
+// Each test does what iA Writer does: fill the body, then fire ia-writer-change.
+const tests = [];
+const test = (name, run) => tests.push({ name, run });
+
+const render = html => {
+    document.body.innerHTML = html;
+    document.body.dispatchEvent(new Event('ia-writer-change'));
+};
+const lines = selector => [...document.querySelectorAll(selector + ' > div')].map(div => div.textContent);
+const equal = (actual, expected) => {
+    const [a, e] = [actual, expected].map(value => JSON.stringify(value));
+    if (a !== e) throw new Error(`expected ${e}, got ${a}`);
+};
+
+test('an ampersand does not break an address line', () => {
+    render('<dl>\n<dt>@sender</dt>\n<dd>Smith &amp; Sons</dd>\n<dd>27 Writing Avenue</dd>\n</dl>');
+    equal(lines('address.sender'), ['Smith & Sons', '27 Writing Avenue']);
+});
+
+test('a definition list with only letter head entries disappears', () => {
+    render('<dl>\n<dt>@date</dt>\n<dd>April 15, 2021</dd>\n</dl>\n<p>Dear Ernie</p>');
+    equal(document.querySelectorAll('dl').length, 0);
+});
+
+test('the letter head holds sender, date and receiver above the text', () => {
+    render('<p>Dear Ernie</p><dl>\n<dt>@sender</dt>\n<dd>Lucy Letter</dd>\n<dt>@receiver</dt>\n<dd>Ernie English</dd>\n<dd>34567 Read City</dd>\n<dt>@date</dt>\n<dd>April 15, 2021</dd>\n</dl>');
+    equal([...document.body.children].map(element => element.tagName), ['HEADER', 'P']);
+    equal(lines('.letter-head > .sender-and-date > address.sender'), ['Lucy Letter']);
+    equal(lines('.letter-head > .sender-and-date > address.sender + time'), ['April 15, 2021']);
+    equal(lines('.letter-head > .sender-and-date + address.receiver'), ['Ernie English', '34567 Read City']);
+});
+
+test('the alternative keywords work', () => {
+    render('<dl><dt>@from</dt><dd>Lucy</dd></dl><dl><dt>@to</dt><dd>Ernie</dd></dl>');
+    equal([lines('address.sender'), lines('address.receiver')], [['Lucy'], ['Ernie']]);
+    render('<dl><dt>@recipient</dt><dd>Ernie</dd></dl>');
+    equal(lines('address.receiver'), ['Ernie']);
+});
+
+test('semicolons and line breaks separate address lines', () => {
+    render('<dl><dt>@to</dt><dd>Ernie English; 78 Reading Lane<br>34567 Read City</dd></dl>');
+    equal(lines('address.receiver'), ['Ernie English', '78 Reading Lane', '34567 Read City']);
+});
+
+test('other definitions stay in the text', () => {
+    render('<dl>\n<dt>@sender</dt>\n<dd>Lucy</dd>\n<dt>Term</dt>\n<dd>Meaning</dd>\n</dl>');
+    equal([...document.querySelectorAll('dl > *')].map(element => element.textContent), ['Term', 'Meaning']);
+});
+
+test('a text without letter head entries stays as it is', () => {
+    render('<p>Text</p>');
+    equal(document.body.innerHTML, '<p>Text</p>');
+});
+
+// Registered after document.js, so the template is listening by now
+window.addEventListener('load', () => {
+    const results = tests.map(({ name, run }) => {
+        try { run(); return `ok - ${name}`; }
+        catch (error) { return `FAILED - ${name}: ${error.message}`; }
+    });
+    const report = document.createElement('pre');
+    report.id = 'report';
+    report.textContent = '\n' + results.join('\n') + '\n';
+    document.body.replaceChildren(report);
+});
+</script>
+</body>
+</html>
