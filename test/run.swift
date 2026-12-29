@@ -234,22 +234,22 @@ func run(_ browser: Browser) async -> Bool {
         let alone = try positions("Long", in: try await browser.pdf("address.html?long")).map(\.maxX).max()!
         try check(abs(receiver - alone) < 1, "the receiver ends at \(receiver) instead of \(alone)")
     }
-    await test("the text starts where DIN 5008 (form B) puts it, for 1 to 6 receiver lines") {
+    await test("the text starts below the first fold, at the same place for 1 to 9 receiver lines") {
         var starts = Set<Int>() // in mm
-        for count in 1...6 {
+        for count in 1...9 {
             let letter = try await browser.pdf("address.html?\(count)")
             let last = try position("Receiver \(count)", in: letter), text = try position("Dear Ernie", in: letter)
-            try check(addressField.contains(last), "line \(count) is at \(last)")
+            if count <= 6 { try check(addressField.contains(last), "line \(count) is at \(last)") }
             try check(text.minY > addressField.maxY, "the text starts at \(text.minY) after \(count) lines")
             starts.insert(Int(text.minY.rounded()))
         }
         try check(starts.count == 1, "the text starts at \(starts.sorted())")
-        // form B: 98.5 mm, measured to the top of the line, so the letters are a little lower
-        try check(starts.allSatisfy { (98...100).contains($0) }, "the text starts at \(starts.sorted()) instead of 98.5")
+        // the fold is at 105 mm, the first line starts at 109 mm, and its letters a little lower
+        try check(starts.allSatisfy { (109...110).contains($0) }, "the text starts at \(starts.sorted()) instead of 109")
     }
     await test("a heading at the start of the letter is at the same place") {
         let heading = try position("Plans for the garden party", in: try await browser.pdf("elements.html"))
-        try check((98...100).contains(heading.minY.rounded()), "the heading starts at \(heading.minY) instead of 98.5")
+        try check((109...110).contains(heading.minY.rounded()), "the heading starts at \(heading.minY) instead of 109")
     }
     await test("a letter with a receiver has fold marks for form B, only on the first page") {
         for name in ["address.html?1", "address.html?12", "elements.html"] {

@@ -56,8 +56,9 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
     and fold the paper at 87mm and 192mm. */
     --page-margin: 30mm; /* left and right, in print */
     --receiver-offset: 25mm; /* above the receiver */
-    --text-offset: 47.5mm; /* at least, from the start of the receiver to the text. Puts the text
-    at 98.5mm in print, because WebKit on the Mac prints a mm of CSS about 7% larger. */
+    --text-offset: 57.4mm; /* at least, from the start of the receiver to the text. Puts the text
+    at 109mm in print, below the first fold, so that no line of a long subject is on the fold.
+    WebKit on the Mac prints a mm of CSS about 7% larger, that is included here. */
     --receiver-width: 65mm; /* at most, keeps long lines inside the window */
     --fold-1: 78.3mm; /* fold marks, from the top margin. In print at 105mm and 210mm of the paper, */
     --fold-2: 176.7mm; /* because WebKit prints them larger, see --text-offset */
@@ -364,7 +365,7 @@ address.receiver {
         position: absolute;
         inset-block-start: var(--fold-1);
         left: 5mm;
-        width: 5mm;
+        width: 2.5mm;
         border-block-start: var(--fold-mark) solid currentColor;
     }
     .letter-head:has(.receiver)::after { inset-block-start: var(--fold-2); }
