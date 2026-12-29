@@ -130,7 +130,8 @@ Outside of them it is not set, and each block uses its own default. */
 li, dt, dd { --block-space: var(--flow-sm); }
 
 p, ul, ol, dl, blockquote, pre { margin-block: var(--block-space, var(--flow-space)); }
-table, figure { margin-block: var(--block-space, var(--flow-lg)); }
+table { margin-block: var(--block-space, var(--text-line)); } /* a line of the text, not of the smaller table font */
+figure { margin-block: var(--block-space, var(--flow-lg)); }
 table table { margin: 0; }
 li + li, dt + dd, dd + dd { margin-block-start: var(--block-space); }
 dd + dt { margin-block-start: var(--flow-space); } /* a new term stands apart from the previous definition */
@@ -155,8 +156,8 @@ h1, h2 { margin-block-start: var(--flow-xl); }
 :is(h1, h2, h3, h4, h5):has(+ :is(h2, h3, h4, h5, h6)) { --keep: 6lh; }
 /* a heading directly below another one belongs to it */
 :is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) { margin-block-start: 0; }
-/* tables and figures start as close to their heading as text */
-:is(h1, h2, h3, h4, h5, h6) + :is(table, figure) { margin-block-start: 0; }
+/* figures start as close to their heading as text */
+:is(h1, h2, h3, h4, h5, h6) + figure { margin-block-start: 0; }
 :is(h1, h2, h3, h4, h5, h6)::after {
     content: ""; /* let a page break not split the heading from the direct following text line */
     display: block;
