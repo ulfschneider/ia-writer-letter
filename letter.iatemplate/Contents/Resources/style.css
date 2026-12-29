@@ -175,10 +175,13 @@ blockquote {
     border-inline-start: 2px solid;
     padding-inline-start: calc(var(--indent) - 2px);
 }
-blockquote :is(header, footer), figcaption {
+/* captions, and the source of a quote */
+blockquote :is(header, footer), figcaption, caption {
     font-family: var(--font-mono);
     font-style: normal;
+    font-size: smaller;
 }
+caption { font-size: inherit; } /* the table is smaller already */
 cite { font-style: normal; font-weight: bold; }
 figure > img { display: block; } /* no gap below the picture */
 figcaption { margin-block-end: var(--flow-sm); }
