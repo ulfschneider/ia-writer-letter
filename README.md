@@ -65,6 +65,10 @@ _Letter_ is not only for letters. It works just as well for long text, like arti
 </tr>
 </table>
 
+## Issues
+
+Please file issues on the [GitHub page](https://github.com/ulfschneider/ia-writer-letter/issues) of _Letter._
+
 ## Changelog
 
 ### Version 2026-12-29
@@ -108,10 +112,6 @@ _Letter_ is not only for letters. It works just as well for long text, like arti
 ### Version 2026-04-04
 
 - correct the iA Quattro font reference for printing
-
-## Issues
-
-Please file issues on the [GitHub page](https://github.com/ulfschneider/ia-writer-letter/issues) of _Letter._
 
 ## Made with the help of AI
 
