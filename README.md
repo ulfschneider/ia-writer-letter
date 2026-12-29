@@ -90,6 +90,7 @@ I created _Letter_ in 2021. Since version 2026-12-27, I have worked with [Claude
 - keep long receiver lines inside the window of the envelope
 - print two fold marks on the first page of letters with a receiver
 - derive the indentation of lists and quotes from the line height, so that list numbers with two digits fit
+- start the numbers of a list in a quote at 1, also after another numbered list
 - avoid page breaks between two headings in a row
 - avoid that a wide table shrinks the whole letter in print, and moves the receiver out of the window
 - keep short tables on one page, together with their heading

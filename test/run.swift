@@ -354,6 +354,16 @@ func run(_ browser: Browser) async -> Bool {
         let ratio = try await browser.number("(() => { const li = document.querySelector('.footnotes li'), size = pseudo => parseFloat(getComputedStyle(li, pseudo).fontSize); return size('::before') / size() })()")
         try check(ratio == 1, "the numbers have \(ratio) times the size")
     }
+    await test("each numbered list starts at 1, and a list in a list has the number of its item") {
+        let document = try await browser.pdf("lists.html")
+        let page = document.page(at: 0)!
+        for (item, number) in [("First", "1."), ("Second", "2."), ("Nested one", "2.1."), ("Nested two", "2.2."), ("Third", "3."),
+                               ("Quoted one", "1."), ("Quoted two", "2."), ("Again one", "1."), ("Again two", "2.")] {
+            let box = document.findString(item).first!.bounds(for: page)
+            let found = page.selection(for: CGRect(x: 0, y: box.minY + 2, width: box.minX - 1, height: box.height - 4))?.string ?? ""
+            try check(found.trimmingCharacters(in: .whitespacesAndNewlines) == number, "\(item) has the number \(found)")
+        }
+    }
     await test("a full page is not followed by an empty one") {
         var counts = Set<Int>()
         for count in 36...46 {

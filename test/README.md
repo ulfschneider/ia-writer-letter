@@ -9,6 +9,7 @@ Open them in a browser, preferably Safari, because iA Writer uses the same engin
 - `sample-letter.html`: a letter with sender, receiver, and date
 - `elements.html`: a letter with all content elements, like lists, tables, quotes, code, figures, and footnotes
 - `long-text.html`: many short sections, to check page breaks
+- `lists.html`: numbered lists, in the text, in another list, and in quotes
 - `address.html?6`: a letter with six receiver lines. Use another number, `0` for no receiver, `long` for one long line, or `both` for a long line in receiver and sender. Add `,80` for a table with a word of 80 letters
 - `letter-head.html`: shows no letter, only the results of the letter head checks
 

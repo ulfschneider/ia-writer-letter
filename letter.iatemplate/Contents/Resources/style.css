@@ -250,7 +250,9 @@ ul, ol {
 }
 li > p:first-child { display: inline; }
 
-ol { counter-reset: ol-counter; }
+/* Started by the first item and not by the list. Otherwise the counter goes on after the list,
+and the numbers of a list in a following quote start with it, like "11.1." */
+ol > li:first-child { counter-reset: ol-counter; }
 ol > li { counter-increment: ol-counter; }
 
 ul > li::before,
