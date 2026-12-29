@@ -66,6 +66,10 @@ final class Browser: NSObject, WKNavigationDelegate {
         return try await web.evaluateJavaScript(script) as? [String] ?? []
     }
 
+    func texts(_ selector: String) async throws -> [String] {
+        try await web.evaluateJavaScript("[...document.querySelectorAll('\(selector)')].map(e => e.textContent)") as? [String] ?? []
+    }
+
     func text(_ selector: String) async throws -> String {
         try await web.evaluateJavaScript("document.querySelector('\(selector)').textContent") as? String ?? ""
     }
@@ -229,6 +233,14 @@ func run(_ browser: Browser) async -> Bool {
             for page in pages(document) {
                 try check(lines(page).last?.hasPrefix("Heading") == false, "a page ends with a heading after \(count) lines")
             }
+        }
+    }
+    await test("a letter with all elements has no empty page and no heading at the end of a page") {
+        let document = try await browser.pdf("elements.html")
+        let headings = try await browser.texts("h1, h2, h3, h4")
+        for (index, page) in pages(document).enumerated() {
+            guard let last = lines(page).last else { throw Failure("page \(index + 1) is empty") }
+            try check(!headings.contains { last.hasPrefix($0) }, "page \(index + 1) ends with the heading \(last)")
         }
     }
     await test("a full page is not followed by an empty one") {

@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Elements of a letter</title>
+    <link rel="stylesheet" media="all" href="../letter.iatemplate/Contents/Resources/style.css">
+    <link rel="stylesheet" href="fonts.css">
+    <script src="../letter.iatemplate/Contents/Resources/document.js"></script>
+    <script src="ia-writer.js"></script>
+</head>
+<body>
+<dl>
+<dt>@sender</dt>
+<dd>Lucy Letter</dd>
+<dd>27 Writing Avenue</dd>
+<dd>12345 Garden Town</dd>
+</dl>
+
+<dl>
+<dt>@receiver</dt>
+<dd>Ernie English</dd>
+<dd>Smith &amp; Sons</dd>
+<dd>78 Reading Lane</dd>
+<dd>34567 Read City</dd>
+</dl>
+
+<dl>
+<dt>@date</dt>
+<dd>April 15, 2021</dd>
+</dl>
+
+<h1>Plans for the garden party</h1>
+
+<p>Dear Ernie,</p>
+
+<p>the garden party is only a few weeks away. This letter collects everything we have talked about, so that nothing gets lost. The <em>most important</em> thing first: we start at <strong>three o’clock</strong>, and <strong><em>not</em></strong> at <del>two</del>. You will find the way on <a href="https://example.com">the map</a>, and <mark>please bring your old dictionary</mark>.</p>
+
+<h2>What there is to do</h2>
+
+<p>These things are still open:</p>
+
+<ul>
+<li>Borrow chairs from the neighbours</li>
+<li>Ask the choir for songs that are
+<ul>
+<li>cheerful,</li>
+<li>short, and known by everybody, including the guests who claim that they never sing and then do not stop until midnight.</li>
+</ul></li>
+<li>Find the big teapot</li>
+</ul>
+
+<p>You asked for the order of the afternoon:</p>
+
+<ol>
+<li>Welcome</li>
+<li>Tea and cake
+<ol>
+<li>Apple cake</li>
+<li>Lemon cake</li>
+</ol></li>
+<li>First song</li>
+<li>Your speech</li>
+<li>Second song</li>
+<li>Reading</li>
+<li>Third song</li>
+<li>Games</li>
+<li>Supper</li>
+<li>Lanterns</li>
+<li>Farewell</li>
+</ol>
+
+<p>Some items need a little more explanation:</p>
+
+<ul>
+<li>
+<p>The reading takes place under the old pear tree.</p>
+<p>If it rains, we move to the veranda.</p>
+</li>
+<li>
+<p>For the lanterns, we follow the advice of my aunt:</p>
+<blockquote>
+<p>Never light a lantern before the last cake is eaten.</p>
+</blockquote>
+</li>
+</ul>
+
+<h3>Checklist</h3>
+
+<ul>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" checked disabled>Invitations written</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" checked disabled>Tea ordered</li>
+<li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled>Lanterns repaired, all of them, including the red one that fell into the pond last year and has not been quite the same since</li>
+</ul>
+
+<h2>What it costs</h2>
+
+<table>
+<caption>Expenses so far</caption>
+<thead>
+<tr><th>Item</th><th align="center">Number</th><th align="right">Price</th></tr>
+</thead>
+<tbody>
+<tr><td>Tea</td><td align="center">3</td><td align="right">14.70</td></tr>
+<tr><td>Paper lanterns</td><td align="center">12</td><td align="right">31.20</td></tr>
+<tr><td>Stamps</td><td align="center">40</td><td align="right">38.00</td></tr>
+<tr><td><strong>Total</strong></td><td></td><td align="right"><strong>83.90</strong></td></tr>
+</tbody>
+</table>
+
+<p>The stamps were more expensive than expected.<a href="#fn:1" id="fnref:1" class="footnote"><sup>1</sup></a> Everything else stayed within our plan.<a href="#fn:2" id="fnref:2" class="footnote"><sup>2</sup></a></p>
+
+<h2>For your speech</h2>
+
+<p>You wanted a quotation. My grandmother used to say <q>a guest is a letter that walks</q>. This one is longer:</p>
+
+<blockquote>
+<p>A garden is never finished. It is only interrupted by winter, and by visitors.</p>
+<p>Both are welcome, as long as they do not stay too long.</p>
+<footer>From the diary of my grandmother</footer>
+</blockquote>
+
+<p>And these words will need an explanation:</p>
+
+<dl>
+<dt>Veranda</dt>
+<dd>A roofed place in front of the house, for guests who do not trust the weather.</dd>
+<dt>Lantern</dt>
+<dd>A light that can be carried.</dd>
+<dd>Also the name of our cat.</dd>
+</dl>
+
+<hr>
+
+<h2>The invitation as a file</h2>
+<h3>How to print it</h3>
+
+<p>Open <code>invitation.md</code> and press <kbd>⌘</kbd> <kbd>P</kbd>. The text looks like this:</p>
+
+<pre><code>@receiver
+: Ernie English
+: 78 Reading Lane
+
+You are invited to our garden party. Please tell us whether you will come, and how much cake you can eat.
+</code></pre>
+
+<figure>
+<img src="../img/ia-writer-letter-editor-print-aside.webp" alt="The iA Writer editor and a formatted letter side by side">
+<figcaption>The editor and the printed letter</figcaption>
+</figure>
+
+<h4>One more thing</h4>
+
+<p>Water the beans, H<sub>2</sub>O is all they need.</p>
+
+<p>Yours sincerely,</p>
+
+<p>Lucy Letter</p>
+
+<div class="footnotes">
+<hr>
+<ol>
+<li id="fn:1"><p>The price went up in January. <a href="#fnref:1" class="reversefootnote">&#160;&#8617;</a></p></li>
+<li id="fn:2"><p>Apart from the cake, which my aunt pays for. <a href="#fnref:2" class="reversefootnote">&#160;&#8617;</a></p></li>
+</ol>
+</div>
+</body>
+</html>

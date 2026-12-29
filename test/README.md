@@ -7,7 +7,8 @@ Nothing in this folder is part of the template.
 Open them in a browser, preferably Safari, because iA Writer uses the same engine. They use the real files of the template, so reload the page to see a change.
 
 - `sample-letter.html`: a letter with sender, receiver, and date
-- `long-text.html`: lists, quote, code, table, and many headings
+- `elements.html`: a letter with all content elements, like lists, tables, quotes, code, figures, and footnotes
+- `long-text.html`: many short sections, to check page breaks
 - `address.html?6`: a letter with six receiver lines. Use another number, `long` for one long line, or `both` for a long line in receiver and sender
 - `letter-head.html`: shows no letter, only the results of the letter head checks
 
