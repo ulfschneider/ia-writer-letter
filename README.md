@@ -83,7 +83,7 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 
 ## All elements
 
-A longer letter shows how _Letter_ formats headings, lists, checklists, tables, quotes, footnotes, and images:
+_Letter_ is not only for letters. It works just as well for long text, like articles, reports, or notes. The following pages show how it formats headings, lists, checklists, tables, quotes, footnotes, and images:
 
 <table>
 <tr>
