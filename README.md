@@ -23,7 +23,16 @@ The _Letter_ template will render the text with the _iA Writer Quattro_ typeface
 <img src="/img/ia-writer-letter-print.webp" alt="A formatted letter.">
 </figure>
 
-The receiver is placed for a DIN long envelope with a window, following DIN 5008 form B. Fold the paper at 105 mm and 210 mm from the top.
+## Window envelopes
+
+The position of the receiver follows form B of [DIN 5008](https://en.wikipedia.org/wiki/DIN_5008), the German standard for business letters. When the letter is folded, the receiver is visible in the window of a DIN long envelope (220 × 110 mm).
+
+- The address field of form B starts 45 mm from the top and 20 mm from the left of the paper. It is 85 mm wide and 45 mm high.
+- There is room for six lines. Longer lines are wrapped, so that they stay inside the window.
+- The text of the letter starts below the window, at the same place for short and long addresses.
+- Print on DIN A4 paper without scaling, and fold it at 105 mm and 210 mm from the top.
+
+Only the receiver, the start of the text, and the folding follow the standard. The page margins and the place of sender and date are a choice of this template.
 
 ## The editor
 
