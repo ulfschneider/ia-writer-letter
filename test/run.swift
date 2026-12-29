@@ -326,6 +326,18 @@ func run(_ browser: Browser) async -> Bool {
             try check(used.count == 1, "heading and table are on \(used.count) pages after \(count) lines")
         }
     }
+    await test("a table that nearly fills a page starts on the page of its heading") {
+        for extra in ["table", "headings-table"] {
+            for rows in stride(from: 24, through: 36, by: 2) {
+                for count in stride(from: 1, through: 46, by: 3) {
+                    let all = pages(try await browser.pdf("full-page.html?\(count),\(extra),\(rows)")).map(lines)
+                    let heading = all.lastIndex { page in page.contains { $0.hasPrefix("Heading") } }
+                    try check(heading != nil && heading == all.firstIndex { $0.contains("Row 1") },
+                              "\(extra) with \(rows) rows is not with its heading after \(count) lines")
+                }
+            }
+        }
+    }
     await test("a table longer than a page is complete") {
         let document = try await browser.pdf("full-page.html?10,table,90")
         let all = pages(document).map(lines)

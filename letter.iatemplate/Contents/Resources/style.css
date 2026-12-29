@@ -296,6 +296,9 @@ table {
 }
 /* A table longer than a page still breaks between its rows. document.js creates the group. */
 table, .table-group { break-inside: avoid; }
+/* The group keeps the table together. When both do not fit on one page, the table has to break,
+otherwise it moves to the next page and leaves its heading behind. */
+.table-group > table { break-inside: auto; }
 table table { font-size: inherit; }
 caption { text-align: inherit; text-wrap: pretty; }
 th, td {
