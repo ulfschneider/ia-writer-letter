@@ -17,7 +17,7 @@ See below a markdown-formatted letter in the iA Writer editor, with indication f
 <img src="/img/ia-writer-letter-editor.webp" alt="A markdown-formatted letter in the iA Writer editor, with indication for the sender-address, the receiver-address, and the date of writing.">
 </figure>
 
-The _Letter_ template will render the text with the _iA Writer Quattro_ typeface. It´s assumed letters are printed on DIN A4 paper or anything of roughly the same size. The sender, receiver, and the date of writing will be positioned correctly when printing the text with the _Letter_ template. See below how the above text is formatted by the _Letter_ template.
+The _Letter_ template will render the text with the _iA Writer Quattro_ typeface. It´s assumed letters are printed on DIN A4 paper. The sender and the date of writing are placed at the top right, and the receiver at the left, where the window of an envelope shows it. See below how the above text is formatted by the _Letter_ template.
 
 <figure>
 <img src="/img/ia-writer-letter-print.webp" alt="A formatted letter.">
@@ -25,14 +25,18 @@ The _Letter_ template will render the text with the _iA Writer Quattro_ typeface
 
 ## Window envelopes
 
-The position of the receiver follows form B of [DIN 5008](https://en.wikipedia.org/wiki/DIN_5008), the German standard for business letters. When the letter is folded, the receiver is visible in the window of a DIN long envelope (220 × 110 mm).
+The receiver is placed in the address field of form B of [DIN 5008](https://en.wikipedia.org/wiki/DIN_5008), the German standard for business letters. When the letter is folded, the receiver is visible in the window of a DIN long envelope (220 × 110 mm).
 
 - The address field of form B starts 45 mm from the top and 20 mm from the left of the paper. It is 85 mm wide and 45 mm high.
 - There is room for six lines. Longer lines are wrapped, so that they stay inside the window.
-- The text of the letter starts 98.5 mm from the top, below the window, for addresses of up to six lines.
+- The text of the letter starts about 98.5 mm from the top, as in the standard. An address of more than six lines pushes it down.
 - Print on DIN A4 paper without scaling, and fold it at 105 mm and 210 mm from the top.
 
-Only the receiver, the start of the text, and the folding follow the standard. The page margins and the place of sender and date are a choice of this template.
+The template is made for personal letters and does not follow the standard everywhere:
+
+- The left and right margins are about 32 mm in print. The standard has 25 mm at the left and at least 20 mm at the right. The wider margins give shorter lines, which are easier to read. The receiver starts at the same margin, inside the address field.
+- The sender is at the top right. The standard leaves the design of the top 45 mm open, and a sender of up to four lines fits in there. There is no small line with the return address above the receiver.
+- The date is below the sender. The standard puts it into an information block to the right of the receiver, which this template does not have.
 
 ## The editor
 
