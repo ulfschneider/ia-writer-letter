@@ -4,23 +4,6 @@ window.addEventListener('load', function () {
     const DATE_KEYS = ['@date'];
     const TO_KEYS = ['@receiver', '@recipient', '@to'];
 
-    //Future Idea: Have the addressMap to pre-configure addresses and make them available via a short access key.
-    //A semicolon is treated as a new line
-    //Example:
-    //const addressMap = new Map([
-    //    ['ll', 'Lucy Letter; 27 Writing Avenue; 12345 Garden Town'],
-    //    ['ee', 'Ernie English; 78 Reading Lane; 34567 Read City']]);
-    //
-    //Use the the short access key in the markdown text, like:
-    //
-    //@sender
-    //:ll
-    //
-    //@receiver
-    //:ee
-    //
-    const addressMap = new Map();
-
     //Take the entries for the given keys out of the document.
     //Returns the HTML of each entry.
     const takeEntries = function (keys) {
@@ -53,12 +36,6 @@ window.addEventListener('load', function () {
             .filter(line => line);
     }
 
-    const addressLines = function (entries) {
-        return entries
-            .flatMap(splitLines)
-            .flatMap(line => addressMap.has(line) ? splitLines(addressMap.get(line)) : [line]);
-    }
-
     const createElement = function (tagName, className, lines) {
         const element = document.createElement(tagName);
         if (className) {
@@ -69,9 +46,9 @@ window.addEventListener('load', function () {
     }
 
     const insertLetterHead = function () {
-        const sender = addressLines(takeEntries(FROM_KEYS));
+        const sender = takeEntries(FROM_KEYS).flatMap(splitLines);
         const date = takeEntries(DATE_KEYS);
-        const receiver = addressLines(takeEntries(TO_KEYS));
+        const receiver = takeEntries(TO_KEYS).flatMap(splitLines);
 
         const letterHead = createElement('header', 'letter-head', []);
         if (sender.length || date.length) {
