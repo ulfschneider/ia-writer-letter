@@ -71,7 +71,7 @@ Please file issues on the [GitHub page](https://github.com/ulfschneider/ia-write
 
 ## Made with the help of AI
 
-I created _Letter_ in 2021. Since version 2026-12-28, I have worked with [Claude](https://claude.com), an AI assistant by Anthropic, on the code, the tests, the sample letters, and the text of this README. I made the design decisions, and checked the result in iA Writer and on paper.
+I created _Letter_ in 2021. Since version 2026-12-27, I have worked with [Claude](https://claude.com), an AI assistant by Anthropic, on the code, the tests, the sample letters, and the text of this README. I made the design decisions, and checked the result in iA Writer and on paper.
 
 ## Changelog
 
