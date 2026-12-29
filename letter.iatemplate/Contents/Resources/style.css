@@ -130,7 +130,7 @@ Outside of them it is not set, and each block uses its own default. */
 li, dt, dd { --block-space: var(--flow-sm); }
 
 p, ul, ol, dl, blockquote, pre { margin-block: var(--block-space, var(--flow-space)); }
-table, figure { margin-block: var(--block-space, var(--flow-xl)); }
+table, figure { margin-block: var(--block-space, var(--flow-lg)); }
 table table { margin: 0; }
 li + li, dt + dd, dd + dt, dd + dd { margin-block-start: var(--block-space); }
 dd > :is(p, figure):first-child { margin-block-start: 0; }
@@ -189,7 +189,7 @@ hr {
     border: 0;
     color: inherit; /* browsers use gray */
     text-align: center;
-    margin-block: var(--flow-xl);
+    margin-block: var(--flow-lg);
 }
 hr::after { content: "*\a0\a0\a0*\a0\a0\a0*"; }
 
