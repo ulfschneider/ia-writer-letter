@@ -49,18 +49,9 @@ The _Letter_ template will render the text with the _iA Writer Quattro_ typeface
 
 ## Window envelopes
 
-The receiver is placed in the address field of form B of [DIN 5008](https://en.wikipedia.org/wiki/DIN_5008), the German standard for business letters. When the letter is folded, the receiver is visible in the window of a DIN long envelope (220 × 110 mm).
+Print on DIN A4 paper without scaling, and fold the letter at the two small marks on the left edge of the first page. The receiver, with up to six lines, is then visible in the window of a DIN long envelope (220 × 110 mm).
 
-- The address field of form B starts 45 mm from the top and 20 mm from the left of the paper. It is 85 mm wide and 45 mm high.
-- There is room for six lines. Longer lines are wrapped, so that they stay inside the window.
-- The text of the letter starts about 109 mm from the top, just below the first fold. The standard starts it about 98.5 mm from the top, but then the fold would run through a subject of two lines.
-- Print on DIN A4 paper without scaling, and fold it at 105 mm and 210 mm from the top. Two small marks at the left edge of the first page show where. They are only printed when the letter has a receiver.
-
-The template is made for personal letters and does not follow the standard everywhere:
-
-- The left and right margins are about 32 mm in print. The standard has 25 mm at the left and at least 20 mm at the right. The wider margins give shorter lines, which are easier to read. The receiver starts at the same margin, inside the address field.
-- The sender is at the top right. The standard leaves the design of the top 45 mm open, and a sender of up to four lines fits in there. There is no small line with the return address above the receiver.
-- The date is below the sender. The standard puts it into an information block to the right of the receiver, which this template does not have.
+The position of the receiver and the folding follow form B of [DIN 5008](https://en.wikipedia.org/wiki/DIN_5008), the German standard for business letters. The margins, the place of sender and date, and the start of the text are a choice of this template.
 
 ## The editor
 
