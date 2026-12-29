@@ -42,7 +42,8 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
 }
 
 :root {
-    --line-height: 1.62;
+    --golden: 1.62; /* the golden ratio: line height, indent and vertical spacing follow it */
+    --line-height: var(--golden);
 
     /* one line and half a line of the element's own text */
     --flow-space: 1lh;
@@ -102,13 +103,12 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
 body {
     /* The flow scale, in eighths of a line of body text (Fibonacci) */
     --text-line: 1lh;
-    --flow-base: calc(5 / 8 * var(--text-line));
-    --flow-lg: calc(13 / 8 * var(--text-line));
-    --flow-xl: calc(21 / 8 * var(--text-line));
-    --heading-space: var(--flow-base); /* below headings, close to their text */
+    --flow-sm: calc(var(--text-line) / var(--golden)); /* 0.62 lines, for what belongs together */
+    --flow-lg: calc(var(--text-line) * var(--golden)); /* 1.62 lines */
+    --flow-xl: calc(var(--text-line) * pow(var(--golden), 2)); /* 2.62 lines */
 
-    /* The line height is the golden ratio, the indent is its square. Wide enough for "10." */
-    --indent: calc(pow(var(--line-height), 2) * 1em);
+    /* The golden ratio squared. Wide enough for "10." */
+    --indent: calc(pow(var(--golden), 2) * 1em);
 
     font-family: var(--font-text);
     line-height: var(--line-height);
@@ -127,23 +127,23 @@ img { max-inline-size: 100%; block-size: auto; }
 img + img { margin-block-start: var(--flow-space); }
 
 /* ---------- Block spacing ---------- */
-/* Lists and quotes set --block-space for everything inside of them.
-Outside of them it is not set, and each block uses its own default.
-:where() lets quotes win over the lists inside of them, whatever the order of the rules. */
-:where(li, dt, dd) { --block-space: var(--list-space); }
-blockquote * { --block-space: 0; }
+/* Lists set --block-space for everything inside of them.
+Outside of them it is not set, and each block uses its own default. */
+li, dt, dd { --block-space: var(--list-space); }
 
-p, ul, ol, dl, blockquote, figure, pre { margin-block: var(--block-space, var(--flow-space)); }
-table { margin-block: var(--block-space, var(--flow-lg)); }
+p, ul, ol, dl, blockquote, pre { margin-block: var(--block-space, var(--flow-space)); }
+table, figure { margin-block: var(--block-space, var(--flow-xl)); }
 table table { margin: 0; }
 li + li, dt + dd, dd + dt, dd + dd { margin-block-start: var(--block-space); }
 dd > :is(p, figure):first-child { margin-block-start: 0; }
 dd > :is(p, figure):last-child { margin-block-end: 0; }
+blockquote > :first-child { margin-block-start: 0; }
+blockquote > :last-child { margin-block-end: 0; }
 
 /* ---------- Text ---------- */
 h1, h2, h3, h4, h5, h6 {
     --keep: 4lh; /* room required below a heading to keep the heading connected to the following text line */
-    margin-block: var(--flow-lg) var(--heading-space);
+    margin-block: var(--flow-lg) var(--flow-sm);
     break-inside: avoid;
     page-break-inside: avoid;
     break-after: avoid;
@@ -156,8 +156,8 @@ h1, h2 { margin-block-start: var(--flow-xl); }
 :is(h1, h2, h3, h4, h5):has(+ :is(h2, h3, h4, h5, h6)) { --keep: 6lh; }
 /* a heading directly below another one belongs to it */
 :is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) { margin-block-start: 0; }
-/* text blocks start close to their heading */
-:is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol, dl, blockquote, pre) { margin-block-start: 0; }
+/* blocks start close to their heading */
+:is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol, dl, blockquote, pre, table, figure) { margin-block-start: 0; }
 :is(h1, h2, h3, h4, h5, h6)::after {
     content: ""; /* let a page break not split the heading from the direct following text line */
     display: block;
@@ -179,10 +179,10 @@ blockquote :is(header, footer), figcaption {
     font-family: var(--font-mono);
     font-style: normal;
 }
-blockquote p + p { text-indent: var(--indent); }
 cite { font-style: normal; font-weight: bold; }
-figcaption { margin-block-end: var(--flow-space); }
-figure > * + figcaption { margin-block: var(--flow-space) 0; }
+figure > img { display: block; } /* no gap below the picture */
+figcaption { margin-block-end: var(--flow-sm); }
+figure > * + figcaption { margin-block: var(--flow-sm) 0; }
 
 /* Quote marks follow the lang attribute, e.g. <html lang="de"> */
 q { quotes: auto; font-style: italic; }
@@ -300,7 +300,7 @@ th { font-weight: bold; }
 td { font-weight: normal; }
 th, td { overflow-wrap: normal; word-break: normal; hyphens: auto; vertical-align: baseline; }
 .wide-table :is(th, td) { overflow-wrap: anywhere; } /* set by document.js, when a table does not fit */
-caption { padding-block-end: var(--list-space); }
+caption { padding-block-end: var(--flow-sm); }
 tr { break-inside: avoid; border-block-end: .5px solid currentColor; }
 
 /* ---------- End of document ---------- */
