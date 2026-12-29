@@ -1,8 +1,11 @@
-<figure>
-<img src="/img/ia-writer-letter-editor.webp" width="49%" alt="A letter in the iA Writer editor, with sender, receiver, and date above the text.">
-<img src="/img/ia-writer-letter-print.webp" width="49%" alt="The same letter in print, with two fold marks at the left edge.">
-<figcaption>Letter is an <a href="https://ia.net/downloads#templates">iA Writer template</a> for letters with properly positioned address fields. It also has styling for long text, making it suitable for general purpose writing.</figcaption>
-</figure>
+<table>
+<tr>
+<td width="50%"><img src="/img/ia-writer-letter-editor.webp" alt="A letter in the iA Writer editor, with sender, receiver, and date above the text."></td>
+<td width="50%"><img src="/img/ia-writer-letter-print.webp" alt="The same letter in print, with two fold marks at the left edge."></td>
+</tr>
+</table>
+
+Letter is an [iA Writer template](https://ia.net/downloads#templates) for letters with properly positioned address fields. It also has styling for long text, making it suitable for general purpose writing.
 
 ## Install
 
