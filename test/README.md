@@ -11,7 +11,7 @@ Open them in a browser, preferably Safari, because iA Writer uses the same engin
 - `address.html?6`: a letter with six receiver lines. Use another number, `long` for one long line, or `both` for a long line in receiver and sender
 - `letter-head.html`: shows no letter, only the results of the letter head checks
 
-The _iA Writer Quattro_ typeface is only used when it is installed on your computer.
+The pages load the _iA Writer Quattro_ and _iA Writer Mono_ typefaces from the iA Writer app in your Applications folder. Without the app, other fonts are used.
 
 ## Run all tests
 

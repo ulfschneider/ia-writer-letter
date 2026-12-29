@@ -22,7 +22,16 @@ final class Browser: NSObject, WKNavigationDelegate {
 
     func open(_ page: String) async throws {
         let url = URL(string: "test/" + page, relativeTo: folder)!.absoluteURL
-        try await withCheckedThrowingContinuation { loaded = $0; web.loadFileURL(url, allowingReadAccessTo: folder) }
+        // Access to everything, because the fonts are in the iA Writer app
+        let all = URL(fileURLWithPath: "/")
+        try await withCheckedThrowingContinuation { loaded = $0; web.loadFileURL(url, allowingReadAccessTo: all) }
+        _ = try await web.callAsyncJavaScript("document.body.offsetHeight; await document.fonts.ready; return true", contentWorld: .page)
+    }
+
+    /// The fonts from fonts.css the page has loaded, like "iA Writer Mono normal"
+    func fonts() async throws -> [String] {
+        let script = "[...document.fonts].filter(f => f.status == 'loaded').map(f => f.family.replaceAll('\"', '') + ' ' + f.style)"
+        return try await web.evaluateJavaScript(script) as? [String] ?? []
     }
 
     func text(_ selector: String) async throws -> String {
@@ -115,6 +124,13 @@ func run(_ browser: Browser) async -> Bool {
         if report.isEmpty || report.contains("FAILED - ") { passed = false }
     } catch { print("FAILED - letter-head.html: \(error)"); passed = false }
 
+    await test("the pages use the fonts of iA Writer") {
+        try await browser.open("long-text.html")
+        let fonts = try await browser.fonts()
+        for font in ["iA Writer Quattro normal", "iA Writer Quattro italic", "iA Writer Mono normal"] {
+            try check(fonts.contains(font), "\(font) is not loaded. Is iA Writer in the Applications folder?")
+        }
+    }
     await test("the sample letter fits on one page") {
         let count = try await browser.pdf("sample-letter.html").pageCount
         try check(count == 1, "got \(count) pages")

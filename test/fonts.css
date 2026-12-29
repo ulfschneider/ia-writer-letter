@@ -1,0 +1,26 @@
+/* The fonts of the installed iA Writer app, under the names the template uses.
+Only iA Writer itself can see them, so the test pages have to load them. */
+@font-face {
+    font-family: "iA Writer Quattro";
+    font-weight: 400 700;
+    font-style: normal;
+    src: url("file:///Applications/iA%20Writer.app/Contents/Resources/Fonts/Core-Variable/Quattro/iAWriterQuattro.ttf");
+}
+@font-face {
+    font-family: "iA Writer Quattro";
+    font-weight: 400 700;
+    font-style: italic;
+    src: url("file:///Applications/iA%20Writer.app/Contents/Resources/Fonts/Core-Variable/Quattro/iAWriterQuattro-Italic.ttf");
+}
+@font-face {
+    font-family: "iA Writer Mono";
+    font-weight: 400 700;
+    font-style: normal;
+    src: url("file:///Applications/iA%20Writer.app/Contents/Resources/Fonts/Core-Variable/Mono/iAWriterMono.ttf");
+}
+@font-face {
+    font-family: "iA Writer Mono";
+    font-weight: 400 700;
+    font-style: italic;
+    src: url("file:///Applications/iA%20Writer.app/Contents/Resources/Fonts/Core-Variable/Mono/iAWriterMono-Italic.ttf");
+}
