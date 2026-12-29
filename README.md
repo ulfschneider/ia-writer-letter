@@ -47,21 +47,6 @@ The _Letter_ template will render the text with the _iA Writer Quattro_ typeface
 <img src="/img/ia-writer-letter-print.webp" alt="The printed letter, with sender and date at the top right, the receiver at the left, the text below, and two fold marks at the left edge.">
 </figure>
 
-## All elements
-
-A longer letter shows how _Letter_ formats headings, lists, checklists, tables, quotes, footnotes, and images:
-
-<table>
-<tr>
-<td width="50%"><img src="/img/ia-writer-letter-elements-1.webp" alt="Page 1: the letter head with sender, date, and receiver, a heading, highlighted text, and nested lists."></td>
-<td width="50%"><img src="/img/ia-writer-letter-elements-2.webp" alt="Page 2: a numbered list, a quote inside a list, and a checklist."></td>
-</tr>
-<tr>
-<td width="50%"><img src="/img/ia-writer-letter-elements-3.webp" alt="Page 3: a table, footnote numbers, a quote with its source, and a definition list."></td>
-<td width="50%"><img src="/img/ia-writer-letter-elements-4.webp" alt="Page 4: code, keys, a painting with a caption, and the footnotes."></td>
-</tr>
-</table>
-
 ## Window envelopes
 
 Print on DIN A4 paper without scaling, and fold the letter at the two small marks on the left edge of the first page. The receiver, with up to six lines, is then visible in the window of a DIN long envelope (220 × 110 mm).
@@ -95,6 +80,21 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 - In iA Writer, click the **play** button at the top right of the editor to open the preview pane.
 - At the bottom of the preview pane select the template to use. Select **Letter**.
 - The selected template will be used for the printing of the text.
+
+## All elements
+
+A longer letter shows how _Letter_ formats headings, lists, checklists, tables, quotes, footnotes, and images:
+
+<table>
+<tr>
+<td width="50%"><img src="/img/ia-writer-letter-elements-1.webp" alt="Page 1: the letter head with sender, date, and receiver, a heading, highlighted text, and nested lists."></td>
+<td width="50%"><img src="/img/ia-writer-letter-elements-2.webp" alt="Page 2: a numbered list, a quote inside a list, and a checklist."></td>
+</tr>
+<tr>
+<td width="50%"><img src="/img/ia-writer-letter-elements-3.webp" alt="Page 3: a table, footnote numbers, a quote with its source, and a definition list."></td>
+<td width="50%"><img src="/img/ia-writer-letter-elements-4.webp" alt="Page 4: code, keys, a painting with a caption, and the footnotes."></td>
+</tr>
+</table>
 
 ## Changelog
 
