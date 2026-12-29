@@ -73,6 +73,20 @@ a {
 img { max-inline-size: 100%; block-size: auto; }
 img + img { margin-block-start: var(--flow-space); }
 
+/* ---------- Block spacing ---------- */
+/* Lists and quotes set --block-space for everything inside of them.
+Outside of them it is not set, and each block uses its own default.
+:where() lets quotes win over the lists inside of them, whatever the order of the rules. */
+:where(li, dt, dd) { --block-space: var(--list-space); }
+blockquote * { --block-space: 0; }
+
+p, ul, ol, dl, blockquote, figure, pre { margin-block: var(--block-space, var(--flow-space)); }
+table { margin-block: var(--block-space, var(--flow-lg)); }
+table table { margin: 0; }
+li + li, dt + dd, dd + dt, dd + dd { margin-block-start: var(--block-space); }
+dd > :is(p, figure):first-child { margin-block-start: 0; }
+dd > :is(p, figure):last-child { margin-block-end: 0; }
+
 /* ---------- Text ---------- */
 h1, h2, h3, h4, h5, h6 {
     --keep: 4lh; /* room required below a heading to keep the heading connected to the following text line */
@@ -99,23 +113,6 @@ h1, h2 { margin-block-start: var(--flow-xl); }
 body.title h1 { font-size: larger; margin-block-start: 2.5cm; }
 body.title h2 { font-weight: normal; }
 
-/* ---------- Block spacing ---------- */
-/* Lists and quotes set --block-space for everything inside of them.
-Outside of them it is not set, and each block uses its own default.
-:where() lets quotes win over the lists inside of them, whatever the order of the rules. */
-:where(li, dt, dd) { --block-space: var(--list-space); }
-blockquote * { --block-space: 0; }
-
-p, ul, ol, dl, blockquote, figure, pre { margin-block: var(--block-space, var(--flow-space)); }
-table { margin-block: var(--block-space, var(--flow-lg)); }
-table table { margin: 0; }
-li + li, dt + dd, dd + dt, dd + dd { margin-block-start: var(--block-space); }
-dd > :is(p, figure):first-child { margin-block-start: 0; }
-dd > :is(p, figure):last-child { margin-block-end: 0; }
-
-/* ---------- Definition lists, quotes and figures ---------- */
-dd { margin-inline-start: var(--indent); }
-dt { font-weight: bold; }
 address { font-style: normal; }
 
 blockquote {
@@ -182,6 +179,9 @@ ol > li::before {
 }
 ul > li::before { content: "–"; }
 ol > li::before { content: counters(ol-counter, ".") ".\a0"; }
+
+dd { margin-inline-start: var(--indent); }
+dt { font-weight: bold; }
 
 /* ---------- Task lists ---------- */
 li.task-list-item::before { content: none; }
