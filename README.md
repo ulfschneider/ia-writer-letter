@@ -70,7 +70,7 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 - keep the distance between lines with footnote numbers, and show the numbers of footnotes in the size of their text
 - derive vertical spacing from the golden ratio, with more space around figures and below headings, and less around tables
 - set terms in definition lists apart from the previous definition
-- give paragraphs in quotes the same spacing as in the text
+- separate paragraphs in quotes by half a line instead of an indentation
 - show separators as three asterisks in the color of the text
 - show keys in the system font, which has all key symbols, centered in their box
 - reduce the bottom margin to the size of the top margin, for more text on a page

@@ -101,7 +101,7 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
 body {
     /* The flow scale: half a line of body text, one line, and the steps of the golden ratio */
     --text-line: 1lh;
-    --flow-sm: calc(var(--text-line) / 2); /* half a line, for lists and captions */
+    --flow-sm: calc(var(--text-line) / 2); /* half a line, inside lists and quotes, and for captions */
     --flow-lg: calc(var(--text-line) * var(--golden)); /* 1.62 lines */
     --flow-xl: calc(var(--text-line) * pow(var(--golden), 2)); /* 2.62 lines */
 
@@ -125,9 +125,9 @@ img { max-inline-size: 100%; block-size: auto; }
 img + img { margin-block-start: var(--flow-space); }
 
 /* ---------- Block spacing ---------- */
-/* Lists set --block-space for everything inside of them.
+/* Lists and quotes set --block-space for everything inside of them.
 Outside of them it is not set, and each block uses its own default. */
-li, dt, dd { --block-space: var(--flow-sm); }
+li, dt, dd, blockquote > * { --block-space: var(--flow-sm); }
 
 p, ul, ol, dl, blockquote, pre { margin-block: var(--block-space, var(--flow-space)); }
 table { margin-block: var(--block-space, var(--text-line)); } /* a line of the text, not of the smaller table font */
