@@ -216,7 +216,7 @@ func run(_ browser: Browser) async -> Bool {
         let alone = try positions("Long", in: try await browser.pdf("address.html?long")).map(\.maxX).max()!
         try check(abs(receiver - alone) < 1, "the receiver ends at \(receiver) instead of \(alone)")
     }
-    await test("the text starts below the window, at the same place for 1 to 6 receiver lines") {
+    await test("the text starts where DIN 5008 (form B) puts it, for 1 to 6 receiver lines") {
         var starts = Set<Int>() // in mm
         for count in 1...6 {
             let letter = try await browser.pdf("address.html?\(count)")
@@ -226,6 +226,8 @@ func run(_ browser: Browser) async -> Bool {
             starts.insert(Int(text.minY.rounded()))
         }
         try check(starts.count == 1, "the text starts at \(starts.sorted())")
+        // form B: 98.5 mm, measured to the top of the line, so the letters are a little lower
+        try check(starts.allSatisfy { (98...100).contains($0) }, "the text starts at \(starts.sorted()) instead of 98.5")
     }
     await test("a very long address pushes the text down") {
         let letter = try await browser.pdf("address.html?12")

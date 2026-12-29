@@ -55,7 +55,8 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
     For form A, set --receiver-offset to 8mm and fold the paper at 87mm. */
     --page-margin: 30mm; /* left and right, in print */
     --receiver-offset: 25mm; /* above the receiver */
-    --receiver-height: 40mm; /* at least, keeps the text below the window */
+    --text-offset: 47.5mm; /* at least, from the start of the receiver to the text. Puts the text
+    at 98.5mm in print, because WebKit on the Mac prints a mm of CSS about 7% larger. */
     --receiver-width: 65mm; /* at most, keeps long lines inside the window */
     --sender-width: 60mm; /* at most, also for the date */
     --sender-gap: 10mm; /* at least, between receiver and sender. Together with
@@ -335,7 +336,7 @@ body:not(.title, .header, .footer) :nth-last-child(1 of :not(script, style)):not
 address.receiver {
     margin-block: var(--receiver-offset) 0;
     margin-inline: 0 auto;
-    min-block-size: var(--receiver-height);
+    min-block-size: calc(var(--text-offset) - var(--flow-space)); /* the space is the margin of the letter head */
     max-inline-size: var(--receiver-width);
 }
 
