@@ -92,7 +92,25 @@ window.addEventListener('load', function () {
         }
     }
 
+    //A short table is kept on one page. Put it into a group with the headings
+    //directly above, so that they move to the next page together.
+    const groupTablesWithHeadings = function () {
+        for (const table of document.querySelectorAll(':is(h1, h2, h3, h4, h5, h6) + table')) {
+            if (table.parentElement.matches('.table-group')) {
+                continue;
+            }
+            const group = document.createElement('div');
+            group.classList.add('table-group');
+            table.before(group);
+            group.append(table);
+            while (group.previousElementSibling?.matches('h1, h2, h3, h4, h5, h6')) {
+                group.prepend(group.previousElementSibling);
+            }
+        }
+    }
+
     document.body.addEventListener('ia-writer-change', function () {
         insertLetterHead();
+        groupTablesWithHeadings();
     })
 })

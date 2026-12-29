@@ -204,6 +204,15 @@ mark, .mark {
     padding-block: 0.1em;
 }
 
+/* print the backgrounds, too */
+pre, code, mark, .mark {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+}
+
+/* keep the distance between lines */
+sup, sub { line-height: 0; }
+
 kbd, .kbd {
     font-family: inherit;
     border: 1px solid;
@@ -265,6 +274,8 @@ table {
     border-block-width: 1px;
     border-color: currentColor;
 }
+/* A table longer than a page still breaks between its rows. document.js creates the group. */
+table, .table-group { break-inside: avoid; }
 table table { font-size: inherit; }
 caption { text-align: inherit; text-wrap: pretty; }
 th, td {
@@ -294,7 +305,6 @@ body:not(.title, .header, .footer) :nth-last-child(1 of :not(script, style)):not
 .reversefootnote { display: none; }
 .footnotes ol > li::before {
     content: counter(ol-counter);
-    font-size: smaller;
 }
 
 /* ---------- Letter ---------- */

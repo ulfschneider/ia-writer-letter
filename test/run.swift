@@ -66,6 +66,10 @@ final class Browser: NSObject, WKNavigationDelegate {
         return try await web.evaluateJavaScript(script) as? [String] ?? []
     }
 
+    func number(_ script: String) async throws -> Double {
+        (try await web.evaluateJavaScript(script) as? NSNumber)?.doubleValue ?? .nan
+    }
+
     func texts(_ selector: String) async throws -> [String] {
         try await web.evaluateJavaScript("[...document.querySelectorAll('\(selector)')].map(e => e.textContent)") as? [String] ?? []
     }
@@ -127,6 +131,19 @@ func check(_ condition: Bool, _ message: String) throws { if !condition { throw 
 func lines(_ page: PDFPage) -> [String] {
     (page.string ?? "").split(separator: "\n").map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty }
 }
+/// Whether a strong yellow, the color of highlighted text, is on the page
+func isHighlighted(_ page: PDFPage) -> Bool {
+    let image = page.thumbnail(of: NSSize(width: 600, height: 850), for: .mediaBox)
+    guard let data = image.tiffRepresentation, let bitmap = NSBitmapImageRep(data: data) else { return false }
+    for x in stride(from: 0, to: bitmap.pixelsWide, by: 2) {
+        for y in stride(from: 0, to: bitmap.pixelsHigh, by: 2) {
+            if let color = bitmap.colorAt(x: x, y: y)?.usingColorSpace(.sRGB),
+               color.redComponent > 0.9, color.greenComponent > 0.9, color.blueComponent < 0.6 { return true }
+        }
+    }
+    return false
+}
+
 func pages(_ document: PDFDocument) -> [PDFPage] { (0..<document.pageCount).compactMap(document.page) }
 
 /// The address field of DIN 5008 form B, visible in a DIN long window envelope.
@@ -242,6 +259,33 @@ func run(_ browser: Browser) async -> Bool {
             guard let last = lines(page).last else { throw Failure("page \(index + 1) is empty") }
             try check(!headings.contains { last.hasPrefix($0) }, "page \(index + 1) ends with the heading \(last)")
         }
+    }
+    await test("highlighted text is highlighted in print") {
+        let document = try await browser.pdf("elements.html")
+        try check(isHighlighted(document.page(at: 0)!), "no yellow on the first page")
+    }
+    await test("a short table stays on one page, together with its heading") {
+        for count in 20...42 {
+            let document = try await browser.pdf("full-page.html?\(count),table,5")
+            let used = pages(document).filter { page in lines(page).contains { $0.hasPrefix("Heading") || $0.hasPrefix("Title") || $0.hasPrefix("Row") } }
+            try check(used.count == 1, "heading and table are on \(used.count) pages after \(count) lines")
+        }
+    }
+    await test("a table longer than a page is complete") {
+        let document = try await browser.pdf("full-page.html?10,table,90")
+        let all = pages(document).map(lines)
+        for row in 1...90 { try check(all.joined().contains("Row \(row)"), "row \(row) is missing") }
+        let start = all.first { page in page.contains { $0.hasPrefix("Heading") } }
+        try check(start?.contains("Row 1") == true, "the heading is not on the page where the table starts")
+    }
+    await test("footnote numbers do not push lines apart") {
+        try await browser.open("elements.html")
+        let extra = try await browser.number("(() => { const p = document.querySelector('.footnote').closest('p'), height = () => p.getBoundingClientRect().height, before = height(); p.querySelectorAll('sup').forEach(sup => sup.style.verticalAlign = 'baseline'); return before - height() })()")
+        try check(extra == 0, "the numbers make the paragraph \(extra) px higher")
+    }
+    await test("the numbers of the footnotes have the size of their text") {
+        let ratio = try await browser.number("(() => { const li = document.querySelector('.footnotes li'), size = pseudo => parseFloat(getComputedStyle(li, pseudo).fontSize); return size('::before') / size() })()")
+        try check(ratio == 1, "the numbers have \(ratio) times the size")
     }
     await test("a full page is not followed by an empty one") {
         var counts = Set<Int>()
