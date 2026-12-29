@@ -15,15 +15,18 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
     --flow-space: 1lh;
     --list-space: 0.5lh;
 
-    /* Letter geometry. On paper, the receiver starts at the header height
-    (IATemplateHeaderHeight in Info.plist) plus --receiver-offset.
-    When you change one of them, check the other. */
-    --page-margin: 3cm; /* left and right, in print */
-    --receiver-offset: 2.5cm; /* above the receiver */
-    --receiver-space-below: 2.5cm; /* between the receiver and the text */
-    --receiver-width: 7.5cm; /* at most */
-    --sender-width: 6cm; /* at most, also for the date */
-    --sender-gap: 2.5cm; /* at least, between receiver and sender */
+    /* Letter geometry, for a DIN long window envelope and DIN 5008 form B:
+    the window shows 45mm to 90mm from the top and 20mm to 105mm from the left.
+    On paper, the receiver starts at the header height (IATemplateHeaderHeight
+    in Info.plist, 60pt are about 21mm) plus --receiver-offset.
+    When you change one of them, check the other.
+    For form A, set --receiver-offset to 8mm and fold the paper at 87mm. */
+    --page-margin: 30mm; /* left and right, in print */
+    --receiver-offset: 25mm; /* above the receiver */
+    --receiver-height: 40mm; /* at least, keeps the text below the window */
+    --receiver-width: 65mm; /* at most, keeps long lines inside the window */
+    --sender-width: 60mm; /* at most, also for the date */
+    --sender-gap: 25mm; /* at least, between receiver and sender */
 
     --font-text: "iA Writer Quattro", iAWriterQuattroS-Regular, sans-serif;
     --font-mono: "iA Writer Mono", monospace;
@@ -120,7 +123,7 @@ h1, h2 { margin-block-start: var(--flow-xl); }
     margin-block-end: calc(-1 * var(--keep)); /* take the space back */
 }
 
-body.title h1 { font-size: larger; margin-block-start: 2.5cm; }
+body.title h1 { font-size: larger; margin-block-start: 25mm; }
 body.title h2 { font-weight: normal; }
 
 address { font-style: normal; }
@@ -266,8 +269,9 @@ body:not(.title, .header, .footer) :nth-last-child(1 of :not(script, style)):not
 .sender-and-date * { display: block; }
 .sender-and-date * + time { margin-block-start: var(--flow-space); }
 address.receiver {
-    margin-block: var(--receiver-offset) var(--receiver-space-below);
+    margin-block: var(--receiver-offset) 0;
     margin-inline: 0 auto;
+    min-block-size: var(--receiver-height);
     max-inline-size: var(--receiver-width);
 }
 

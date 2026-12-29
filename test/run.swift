@@ -84,12 +84,21 @@ func lines(_ page: PDFPage) -> [String] {
 }
 func pages(_ document: PDFDocument) -> [PDFPage] { (0..<document.pageCount).compactMap(document.page) }
 
-/// Where a text is on its page, in mm from the top left corner of the paper
-func position(_ text: String, in document: PDFDocument) throws -> CGRect {
-    guard let found = document.findString(text).first, let page = found.pages.first else { throw Failure("\(text) is missing") }
-    let mm = 25.4 / 72, box = found.bounds(for: page), paper = page.bounds(for: .mediaBox)
-    return CGRect(x: box.minX * mm, y: (paper.height - box.maxY) * mm, width: box.width * mm, height: box.height * mm)
+/// The address field of DIN 5008 form B, visible in a DIN long window envelope.
+/// In mm from the top left corner of the paper.
+let addressField = CGRect(x: 20, y: 45, width: 85, height: 45)
+
+/// Where a text is on its page, for each time it occurs, in mm from the top left corner of the paper
+func positions(_ text: String, in document: PDFDocument) throws -> [CGRect] {
+    let found = document.findString(text)
+    if found.isEmpty { throw Failure("\(text) is missing") }
+    return found.compactMap { selection in
+        guard let page = selection.pages.first else { return nil }
+        let mm = 25.4 / 72, box = selection.bounds(for: page), paper = page.bounds(for: .mediaBox)
+        return CGRect(x: box.minX * mm, y: (paper.height - box.maxY) * mm, width: box.width * mm, height: box.height * mm)
+    }
 }
+func position(_ text: String, in document: PDFDocument) throws -> CGRect { try positions(text, in: document)[0] }
 
 @MainActor
 func run(_ browser: Browser) async -> Bool {
@@ -112,11 +121,32 @@ func run(_ browser: Browser) async -> Bool {
     }
     await test("the receiver is inside the window of a DIN 5008 envelope (form B)") {
         let letter = try await browser.pdf("sample-letter.html")
-        let window = CGRect(x: 20, y: 45, width: 85, height: 45)
         for line in ["Ernie English", "78 Reading Lane", "34567 Read City"] {
             let place = try position(line, in: letter)
-            try check(window.contains(place), "\(line) is at \(place)")
+            try check(addressField.contains(place), "\(line) is at \(place)")
         }
+    }
+    await test("a long receiver line stays inside the window") {
+        let letter = try await browser.pdf("address.html?long")
+        for place in try positions("Long", in: letter) {
+            try check(addressField.contains(place), "a part of the line is at \(place)")
+        }
+    }
+    await test("the text starts below the window, at the same place for 1 to 6 receiver lines") {
+        var starts = Set<Int>() // in mm
+        for count in 1...6 {
+            let letter = try await browser.pdf("address.html?\(count)")
+            let last = try position("Receiver \(count)", in: letter), text = try position("Dear Ernie", in: letter)
+            try check(addressField.contains(last), "line \(count) is at \(last)")
+            try check(text.minY > addressField.maxY, "the text starts at \(text.minY) after \(count) lines")
+            starts.insert(Int(text.minY.rounded()))
+        }
+        try check(starts.count == 1, "the text starts at \(starts.sorted())")
+    }
+    await test("a very long address pushes the text down") {
+        let letter = try await browser.pdf("address.html?12")
+        let last = try position("Receiver 12", in: letter), text = try position("Dear Ernie", in: letter)
+        try check(last.maxY < text.minY, "the address ends at \(last.maxY), the text starts at \(text.minY)")
     }
     await test("sender and date are at the right, with the sender above the receiver") {
         let letter = try await browser.pdf("sample-letter.html")

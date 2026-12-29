@@ -1,0 +1,27 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Address</title>
+    <link rel="stylesheet" media="all" href="../letter.iatemplate/Contents/Resources/style.css">
+    <script src="../letter.iatemplate/Contents/Resources/document.js"></script>
+    <script src="ia-writer.js"></script>
+</head>
+<body>
+<script>
+// A letter with the number of receiver lines given in the address, like address.html?6,
+// or with a single long receiver line: address.html?long
+const option = location.search.slice(1) || '3';
+const receiver = option == 'long'
+    ? ['Long '.repeat(30)]
+    : Array.from({ length: Number(option) }, (_, i) => `Receiver ${i + 1}`);
+document.write(`<dl>
+<dt>@sender</dt>
+<dd>Lucy Letter</dd>
+<dt>@receiver</dt>
+${receiver.map(line => `<dd>${line}</dd>`).join('\n')}
+</dl>
+<p>Dear Ernie,</p>`);
+</script>
+</body>
+</html>

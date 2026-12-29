@@ -23,6 +23,8 @@ The _Letter_ template will render the text with the _iA Writer Quattro_ typeface
 <img src="/img/ia-writer-letter-print.webp" alt="A formatted letter.">
 </figure>
 
+The receiver is placed for a DIN long envelope with a window, following DIN 5008 form B. Fold the paper at 105 mm and 210 mm from the top.
+
 ## The editor
 
 Indicate the sender, recipient, and date of writing with the following syntax in the iA Writer editor. Please mind the _empty lines before and after each data entry._
@@ -57,6 +59,8 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 
 - fix a bug that split sender and receiver lines at an ampersand
 - remove the empty definition lists that were left in the text after building the letter head
+- start the text at the same place for short and long receiver addresses, just below the window of the envelope
+- keep long receiver lines inside the window of the envelope
 
 ### Version 2026-12-28
 
