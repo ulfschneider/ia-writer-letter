@@ -67,7 +67,7 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
     --font-keys: system-ui, sans-serif; /* has the symbols of the keys, like ⌘ and ⇧ */
 
     /* checkboxes and keys */
-    --box-border: 0.09em solid;
+    --box-border: 0.09em; /* keys have half of it */
     --box-radius: 0.15em;
 
     --text-color: black;
@@ -222,7 +222,7 @@ sup, sub { line-height: 0; }
 kbd, .kbd {
     font-family: var(--font-keys);
     line-height: 0; /* keep the distance between lines */
-    border: var(--box-border);
+    border: calc(var(--box-border) / 2) solid;
     border-radius: var(--box-radius);
     padding-inline: 0.2em;
     white-space: nowrap;
@@ -271,7 +271,7 @@ li.task-list-item::before { content: none; }
     block-size: var(--box);
     margin-block: calc((1lh - var(--box)) / 2) 0;
     margin-inline: calc(-1 * var(--indent)) calc(var(--indent) - var(--box));
-    border: var(--box-border) var(--text-color);
+    border: var(--box-border) solid var(--text-color);
     border-radius: var(--box-radius);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
