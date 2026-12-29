@@ -10,7 +10,7 @@
 </head>
 <body>
 <script>
-// A letter with the number of receiver lines given in the address, like address.html?6,
+// A letter with the number of receiver lines given in the address, like address.html?6, or without a receiver: address.html?0
 // with a single long receiver line: address.html?long
 // or with a long line for both receiver and sender: address.html?both
 // A table with a word of 80 letters can be added: address.html?3,80
@@ -23,7 +23,7 @@ const receiver = ['long', 'both'].includes(option)
 document.write(`<dl>
 <dt>@sender</dt>
 <dd>${sender}</dd>
-<dt>@receiver</dt>
+${receiver.length ? '<dt>@receiver</dt>' : ''}
 ${receiver.map(line => `<dd>${line}</dd>`).join('\n')}
 </dl>
 <p>Dear Ernie,</p>`);

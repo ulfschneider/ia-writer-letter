@@ -52,12 +52,16 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
     On paper, the receiver starts at the header height (IATemplateHeaderHeight
     in Info.plist, 60pt are about 21mm) plus --receiver-offset.
     When you change one of them, check the other.
-    For form A, set --receiver-offset to 8mm and fold the paper at 87mm. */
+    For form A, set --receiver-offset to 8mm, --fold-1 to 61.4mm and --fold-2 to 159.8mm,
+    and fold the paper at 87mm and 192mm. */
     --page-margin: 30mm; /* left and right, in print */
     --receiver-offset: 25mm; /* above the receiver */
     --text-offset: 47.5mm; /* at least, from the start of the receiver to the text. Puts the text
     at 98.5mm in print, because WebKit on the Mac prints a mm of CSS about 7% larger. */
     --receiver-width: 65mm; /* at most, keeps long lines inside the window */
+    --fold-1: 78.3mm; /* fold marks, from the top margin. In print at 105mm and 210mm of the paper, */
+    --fold-2: 176.7mm; /* because WebKit prints them larger, see --text-offset */
+    --fold-mark: .5px; /* thickness of the fold marks, 0px for no marks */
     --sender-width: 60mm; /* at most, also for the date */
     --sender-gap: 10mm; /* at least, between receiver and sender. Together with
     both widths it has to fit the text column, or the browser narrows them. */
@@ -353,4 +357,15 @@ address.receiver {
 
 @media print {
     body { margin: 0 var(--page-margin); font-size: 10pt; }
+
+    /* Fold marks on the first page. 5mm from the edge, because many printers can't print closer to it. */
+    .letter-head:has(.receiver)::before, .letter-head:has(.receiver)::after {
+        content: "";
+        position: absolute;
+        inset-block-start: var(--fold-1);
+        left: 5mm;
+        width: 5mm;
+        border-block-start: var(--fold-mark) solid currentColor;
+    }
+    .letter-head:has(.receiver)::after { inset-block-start: var(--fold-2); }
 }

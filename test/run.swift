@@ -149,6 +149,24 @@ func isHighlighted(_ page: PDFPage) -> Bool {
     return false
 }
 
+/// For each page, where lines are in the outer 25 mm at the left, in mm from the top of the paper.
+/// Takes the document, because a page can't be drawn without it.
+func foldMarks(_ document: PDFDocument) -> [[Double]] { pages(document).map { foldMarks($0) } }
+private func foldMarks(_ page: PDFPage) -> [Double] {
+    let width = 2100, height = 2970 // 10 pixels are 1 mm
+    let context = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8, bytesPerRow: width,
+                            space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGImageAlphaInfo.none.rawValue)!
+    let paper = page.bounds(for: .mediaBox)
+    context.setFillColor(.white)
+    context.fill(CGRect(x: 0, y: 0, width: width, height: height))
+    context.scaleBy(x: CGFloat(width) / paper.width, y: CGFloat(height) / paper.height)
+    page.draw(with: .mediaBox, to: context)
+    let pixels = context.data!.assumingMemoryBound(to: UInt8.self)
+    let rows = (0..<height).filter { y in (0..<250).contains { x in pixels[y * width + x] < 200 } }
+    // a line can cover several rows, take the first one
+    return rows.filter { !rows.contains($0 - 1) }.map { Double($0) / 10 }
+}
+
 func pages(_ document: PDFDocument) -> [PDFPage] { (0..<document.pageCount).compactMap(document.page) }
 
 /// The address field of DIN 5008 form B, visible in a DIN long window envelope.
@@ -232,6 +250,16 @@ func run(_ browser: Browser) async -> Bool {
     await test("a heading at the start of the letter is at the same place") {
         let heading = try position("Plans for the garden party", in: try await browser.pdf("elements.html"))
         try check((98...100).contains(heading.minY.rounded()), "the heading starts at \(heading.minY) instead of 98.5")
+    }
+    await test("a letter with a receiver has fold marks for form B, only on the first page") {
+        for name in ["address.html?1", "address.html?12", "elements.html"] {
+            let marks = foldMarks(try await browser.pdf(name))
+            try check(marks[0].count == 2 && abs(marks[0][0] - 105) < 0.3 && abs(marks[0][1] - 210) < 0.3,
+                      "\(name) has marks at \(marks[0])")
+            try check(marks.dropFirst().allSatisfy(\.isEmpty), "\(name) has marks on other pages: \(marks)")
+        }
+        let marks = foldMarks(try await browser.pdf("address.html?0"))
+        try check(marks.allSatisfy(\.isEmpty), "a letter without a receiver has marks at \(marks)")
     }
     await test("a very long address pushes the text down") {
         let letter = try await browser.pdf("address.html?12")

@@ -53,7 +53,7 @@ The receiver is placed in the address field of form B of [DIN 5008](https://en.w
 - The address field of form B starts 45 mm from the top and 20 mm from the left of the paper. It is 85 mm wide and 45 mm high.
 - There is room for six lines. Longer lines are wrapped, so that they stay inside the window.
 - The text of the letter starts about 98.5 mm from the top, as in the standard. An address of more than six lines pushes it down.
-- Print on DIN A4 paper without scaling, and fold it at 105 mm and 210 mm from the top.
+- Print on DIN A4 paper without scaling, and fold it at 105 mm and 210 mm from the top. Two small marks at the left edge of the first page show where. They are only printed when the letter has a receiver.
 
 The template is made for personal letters and does not follow the standard everywhere:
 
@@ -98,6 +98,7 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 - remove the empty definition lists that were left in the text after building the letter head
 - start the text at the same place for short and long receiver addresses, where DIN 5008 (form B) puts it
 - keep long receiver lines inside the window of the envelope
+- print two fold marks on the first page of letters with a receiver
 - derive the indentation of lists and quotes from the line height, so that list numbers with two digits fit
 - avoid page breaks between two headings in a row
 - avoid that a wide table shrinks the whole letter in print, and moves the receiver out of the window

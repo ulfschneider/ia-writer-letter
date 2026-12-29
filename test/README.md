@@ -9,7 +9,7 @@ Open them in a browser, preferably Safari, because iA Writer uses the same engin
 - `sample-letter.html`: a letter with sender, receiver, and date
 - `elements.html`: a letter with all content elements, like lists, tables, quotes, code, figures, and footnotes
 - `long-text.html`: many short sections, to check page breaks
-- `address.html?6`: a letter with six receiver lines. Use another number, `long` for one long line, or `both` for a long line in receiver and sender. Add `,80` for a table with a word of 80 letters
+- `address.html?6`: a letter with six receiver lines. Use another number, `0` for no receiver, `long` for one long line, or `both` for a long line in receiver and sender. Add `,80` for a table with a word of 80 letters
 - `letter-head.html`: shows no letter, only the results of the letter head checks
 
 The pages load the _iA Writer Quattro_ and _iA Writer Mono_ typefaces from the iA Writer app in your Applications folder. Without the app, other fonts are used.
@@ -22,4 +22,4 @@ The painting in `elements.html` is [The Monet Family in Their Garden at Argenteu
 test/run.sh
 ```
 
-This needs macOS with the Xcode command line tools. It also prints the pages to PDF and checks address positions and page breaks. The page margins are the header and footer heights from `Info.plist`, as in iA Writer.
+This needs macOS with the Xcode command line tools. It also prints the pages to PDF and checks address positions, fold marks, and page breaks. The page margins are the header and footer heights from `Info.plist`, as in iA Writer.
