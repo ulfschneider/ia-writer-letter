@@ -61,6 +61,7 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 - remove the empty definition lists that were left in the text after building the letter head
 - start the text at the same place for short and long receiver addresses, just below the window of the envelope
 - keep long receiver lines inside the window of the envelope
+- derive the indentation of lists and quotes from the line height, so that list numbers with two digits fit
 - reduce the bottom margin to the size of the top margin, for more text on a page
 
 ### Version 2026-12-28

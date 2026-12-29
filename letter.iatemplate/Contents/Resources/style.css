@@ -9,7 +9,6 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
 
 :root {
     --line-height: 1.62;
-    --indent: 2rem;
 
     /* one line and half a line of the element's own text */
     --flow-space: 1lh;
@@ -70,6 +69,9 @@ body {
     --flow-lg: calc(13 / 8 * var(--text-line));
     --flow-xl: calc(21 / 8 * var(--text-line));
     --heading-space: var(--flow-base); /* below headings, close to their text */
+
+    /* Golden ratio squared, times the font size of the text. Wide enough for "10." */
+    --indent: calc(var(--line-height) * var(--text-line));
 
     font-family: var(--font-text);
     line-height: var(--line-height);
