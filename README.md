@@ -1,6 +1,7 @@
 <figure>
-<img src="/img/ia-writer-letter-pages.webp" alt="The first and the last page of a printed letter about a garden party. The first page has sender, date, and receiver at the top. The last page shows a painting of a family in a garden.">
-<figcaption>Letter is an <a href="https://ia.net/downloads#templates"">iA Writer template</a> for letters with properly positioned address fields. It also has styling for long text, making it suitable for general purpose writing.
+<img src="/img/ia-writer-letter-editor.webp" width="49%" alt="A letter in the iA Writer editor, with sender, receiver, and date above the text.">
+<img src="/img/ia-writer-letter-print.webp" width="49%" alt="The same letter in print, with two fold marks at the left edge.">
+<figcaption>Letter is an <a href="https://ia.net/downloads#templates">iA Writer template</a> for letters with properly positioned address fields. It also has styling for long text, making it suitable for general purpose writing.</figcaption>
 </figure>
 
 ## Install
@@ -43,7 +44,7 @@ Lucy Letter
 The _Letter_ template will render the text with the _iA Writer Quattro_ typeface. It´s assumed letters are printed on DIN A4 paper. The sender and the date of writing are placed at the top right, and the receiver at the left, where the window of an envelope shows it. See below how the above text is formatted by the _Letter_ template.
 
 <figure>
-<img src="/img/ia-writer-letter-print.webp" alt="The printed letter, with sender and date at the top right, the receiver at the left, and the text below.">
+<img src="/img/ia-writer-letter-print.webp" alt="The printed letter, with sender and date at the top right, the receiver at the left, the text below, and two fold marks at the left edge.">
 </figure>
 
 ## Window envelopes
