@@ -15,6 +15,16 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
     --flow-space: 1lh;
     --list-space: 0.5lh;
 
+    /* Letter geometry. On paper, the receiver starts at the header height
+    (IATemplateHeaderHeight in Info.plist) plus --receiver-offset.
+    When you change one of them, check the other. */
+    --page-margin: 3cm; /* left and right, in print */
+    --receiver-offset: 2.5cm; /* above the receiver */
+    --receiver-space-below: 2.5cm; /* between the receiver and the text */
+    --receiver-width: 7.5cm; /* at most */
+    --sender-width: 6cm; /* at most, also for the date */
+    --sender-gap: 2.5cm; /* at least, between receiver and sender */
+
     --font-text: "iA Writer Quattro", iAWriterQuattroS-Regular, sans-serif;
     --font-mono: "iA Writer Mono", monospace;
 
@@ -252,10 +262,14 @@ body:not(.title, .header, .footer) :nth-last-child(1 of :not(script, style)):not
     margin-block-end: var(--flow-space);
 }
 .letter-head a { text-decoration: none; }
-.sender-and-date { margin-inline-start: 2.5cm; max-inline-size: 6cm; }
+.sender-and-date { margin-inline-start: var(--sender-gap); max-inline-size: var(--sender-width); }
 .sender-and-date * { display: block; }
 .sender-and-date * + time { margin-block-start: var(--flow-space); }
-address.receiver { margin-block: 2.5cm; margin-inline: 0 auto; max-inline-size: 7.5cm; }
+address.receiver {
+    margin-block: var(--receiver-offset) var(--receiver-space-below);
+    margin-inline: 0 auto;
+    max-inline-size: var(--receiver-width);
+}
 
 .header { text-align: start; }
 .footer { text-align: end; }
@@ -268,5 +282,5 @@ address.receiver { margin-block: 2.5cm; margin-inline: 0 auto; max-inline-size: 
 }
 
 @media print {
-    body { margin: 0 3cm; font-size: 10pt; }
+    body { margin: 0 var(--page-margin); font-size: 10pt; }
 }
