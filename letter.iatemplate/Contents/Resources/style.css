@@ -65,6 +65,10 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
     --font-text: "iA Writer Quattro", iAWriterQuattroS-Regular, sans-serif;
     --font-mono: "iA Writer Mono", monospace;
 
+    /* checkboxes and keys */
+    --box-border: 0.09em solid;
+    --box-radius: 0.15em;
+
     --text-color: black;
     --background: transparent;
     --code-background: #eee;
@@ -215,9 +219,10 @@ pre, code, mark, .mark {
 sup, sub { line-height: 0; }
 
 kbd, .kbd {
-    font-family: inherit;
-    border: 1px solid;
-    border-radius: 2px;
+    font-family: var(--font-mono);
+    border: var(--box-border);
+    border-radius: var(--box-radius);
+    padding-block: 0.14em 0; /* the font has less space above capitals than below, this centers them */
     padding-inline: 0.2em;
     white-space: nowrap;
 }
@@ -258,8 +263,8 @@ li.task-list-item::before { content: none; }
     block-size: var(--box);
     margin-block: calc((1lh - var(--box)) / 2) 0;
     margin-inline: calc(-1 * var(--indent)) calc(var(--indent) - var(--box));
-    border: 0.09em solid var(--text-color);
-    border-radius: 0.15em;
+    border: var(--box-border) var(--text-color);
+    border-radius: var(--box-radius);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
 }
