@@ -193,6 +193,7 @@ q { quotes: auto; font-style: italic; }
 hr {
     border: 0;
     color: inherit; /* browsers use gray */
+    font-size: smaller;
     text-align: center;
     margin-block: var(--flow-lg);
 }

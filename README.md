@@ -81,7 +81,7 @@ Indicate the sender, recipient, and date of writing with the following syntax in
 - set terms in definition lists apart from the previous definition
 - show captions and the source of a quote in the monospace font, in the smaller size of tables
 - separate paragraphs in quotes by half a line instead of an indentation
-- show separators as three asterisks in the color of the text
+- show separators as three small asterisks in the color of the text
 - show keys in the system font, which has all key symbols, centered in their box
 - reduce the bottom margin to the size of the top margin, for more text on a page
 
