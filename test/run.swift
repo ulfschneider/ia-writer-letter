@@ -229,6 +229,10 @@ func run(_ browser: Browser) async -> Bool {
         // form B: 98.5 mm, measured to the top of the line, so the letters are a little lower
         try check(starts.allSatisfy { (98...100).contains($0) }, "the text starts at \(starts.sorted()) instead of 98.5")
     }
+    await test("a heading at the start of the letter is at the same place") {
+        let heading = try position("Plans for the garden party", in: try await browser.pdf("elements.html"))
+        try check((98...100).contains(heading.minY.rounded()), "the heading starts at \(heading.minY) instead of 98.5")
+    }
     await test("a very long address pushes the text down") {
         let letter = try await browser.pdf("address.html?12")
         let last = try position("Receiver 12", in: letter), text = try position("Dear Ernie", in: letter)

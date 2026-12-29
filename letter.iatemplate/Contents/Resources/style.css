@@ -329,6 +329,7 @@ body:not(.title, .header, .footer) :nth-last-child(1 of :not(script, style)):not
     flex-direction: row-reverse;
     margin-block-end: var(--flow-space);
 }
+.letter-head + * { margin-block-start: 0; } /* a heading starts at --text-offset, too */
 .letter-head a { text-decoration: none; }
 .sender-and-date { margin-inline-start: var(--sender-gap); max-inline-size: var(--sender-width); }
 .sender-and-date * { display: block; }
