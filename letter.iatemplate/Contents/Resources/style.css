@@ -103,7 +103,7 @@ Registered, so that 1lh is resolved on body and inherited as a fixed length. */
 body {
     /* The flow scale, in eighths of a line of body text (Fibonacci) */
     --text-line: 1lh;
-    --flow-sm: calc(var(--text-line) / var(--golden)); /* 0.62 lines, for what belongs together */
+    --flow-sm: calc(var(--text-line) / var(--golden)); /* 0.62 lines, for captions */
     --flow-lg: calc(var(--text-line) * var(--golden)); /* 1.62 lines */
     --flow-xl: calc(var(--text-line) * pow(var(--golden), 2)); /* 2.62 lines */
 
@@ -143,7 +143,7 @@ blockquote > :last-child { margin-block-end: 0; }
 /* ---------- Text ---------- */
 h1, h2, h3, h4, h5, h6 {
     --keep: 4lh; /* room required below a heading to keep the heading connected to the following text line */
-    margin-block: var(--flow-lg) var(--flow-sm);
+    margin-block: var(--flow-lg) var(--text-line);
     break-inside: avoid;
     page-break-inside: avoid;
     break-after: avoid;
@@ -156,8 +156,8 @@ h1, h2 { margin-block-start: var(--flow-xl); }
 :is(h1, h2, h3, h4, h5):has(+ :is(h2, h3, h4, h5, h6)) { --keep: 6lh; }
 /* a heading directly below another one belongs to it */
 :is(h1, h2, h3, h4, h5) + :is(h2, h3, h4, h5, h6) { margin-block-start: 0; }
-/* blocks start close to their heading */
-:is(h1, h2, h3, h4, h5, h6) + :is(p, ul, ol, dl, blockquote, pre, table, figure) { margin-block-start: 0; }
+/* tables and figures start as close to their heading as text */
+:is(h1, h2, h3, h4, h5, h6) + :is(table, figure) { margin-block-start: 0; }
 :is(h1, h2, h3, h4, h5, h6)::after {
     content: ""; /* let a page break not split the heading from the direct following text line */
     display: block;
