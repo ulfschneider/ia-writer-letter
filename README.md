@@ -12,40 +12,9 @@
 
 ## A sample letter
 
-See below a markdown-formatted letter, as you write it in the iA Writer editor, with indication for the _sender-address,_ the _receiver-address,_ and the _date_ of writing.
+The images at the top show the same letter twice: as Markdown text in the iA Writer editor, and as it gets printed with the _Letter_ template.
 
-```markdown
-@from
-: Lucy Letter
-: 27 Writing Avenue
-: 12345 Garden Town
-
-@to
-: Ernie English
-: 78 Reading Lane
-: 34567 Read City
-
-@date
-: April 15, 2021
-
-Dear Ernie,
-
-thank you for your last letter. It arrived on a rainy morning, and I read it twice before the kettle had boiled. You asked how the garden is doing, and I am happy to report that the beans have finally reached the top of the fence.
-
-I have started to write in the mornings again. One page a day, by the open window, before anyone else is awake. Some of these pages are for you, and I will send them once they are worth the postage.
-
-Please bring your old dictionary when you visit in May. We have a word to settle.
-
-Yours sincerely,
-
-Lucy Letter
-```
-
-The _Letter_ template will render the text with the _iA Writer Quattro_ typeface. It´s assumed letters are printed on DIN A4 paper. The sender and the date of writing are placed at the top right, and the receiver at the left, where the window of an envelope shows it. See below how the above text is formatted by the _Letter_ template.
-
-<figure>
-<img src="/img/ia-writer-letter-print.webp" alt="The printed letter, with sender and date at the top right, the receiver at the left, the text below, and two fold marks at the left edge.">
-</figure>
+In the editor, the letter starts with the _sender-address,_ the _receiver-address,_ and the _date_ of writing. The template takes them out of the text and places the sender and the date at the top right, and the receiver at the left, where the window of an envelope shows it. The text follows below, in the _iA Writer Quattro_ typeface. It's assumed letters are printed on DIN A4 paper.
 
 ## Window envelopes
 
