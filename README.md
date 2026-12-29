@@ -97,7 +97,6 @@ I created _Letter_ in 2021. Since version 2026-12-27, I have worked with [Claude
 - print the background of highlighted text and code
 - keep the distance between lines with footnote numbers, and show the numbers of footnotes in the size of their text
 - derive vertical spacing from the golden ratio, with more space around figures and below headings, and less around tables
-- set terms in definition lists apart from the previous definition
 - show captions and the source of a quote in the monospace font, in the smaller size of tables
 - separate paragraphs in quotes by half a line instead of an indentation
 - show separators as three small asterisks in the color of the text

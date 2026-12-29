@@ -139,8 +139,7 @@ p, ul, ol, dl, blockquote, pre { margin-block: var(--block-space, var(--flow-spa
 table { margin-block: var(--block-space, var(--text-line)); } /* a line of the text, not of the smaller table font */
 figure { margin-block: var(--block-space, var(--flow-lg)); }
 table table { margin: 0; }
-li + li, dt + dd, dd + dd { margin-block-start: var(--block-space); }
-dd + dt { margin-block-start: var(--flow-space); } /* a new term stands apart from the previous definition */
+li + li, dt + dd, dd + dt, dd + dd { margin-block-start: var(--block-space); }
 dd > :is(p, figure):first-child { margin-block-start: 0; }
 dd > :is(p, figure):last-child { margin-block-end: 0; }
 blockquote > :first-child { margin-block-start: 0; }
