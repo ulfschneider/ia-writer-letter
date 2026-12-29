@@ -69,6 +69,27 @@ window.addEventListener('load', function () {
         }
     }
 
+    //The title of the text does not belong into its table of contents, which iA Writer creates for {{TOC}}.
+    //The title is the first heading, when it is the only h1. With more of them, they are chapters.
+    const removeTitleFromContents = function () {
+        const title = document.querySelector('h1, h2, h3, h4, h5, h6');
+        if (!title?.id || title.tagName != 'H1' || document.querySelectorAll('h1').length > 1) {
+            return;
+        }
+        const targets = ['#' + title.id, '#' + encodeURI(title.id)];
+        for (const contents of document.querySelectorAll('.TOC')) {
+            const link = [...contents.querySelectorAll('a')].find(link => targets.includes(link.getAttribute('href')));
+            const entry = link?.closest('li');
+            if (entry) {
+                //The entries below the title move up to its place
+                entry.replaceWith(...entry.querySelectorAll(':scope > :is(ul, ol) > li'));
+            }
+            if (!contents.querySelector('li')) {
+                contents.remove();
+            }
+        }
+    }
+
     //A short table is kept on one page. Put it into a group with the headings
     //directly above, so that they move to the next page together.
     const groupTablesWithHeadings = function () {
@@ -109,6 +130,7 @@ window.addEventListener('load', function () {
 
     document.body.addEventListener('ia-writer-change', function () {
         insertLetterHead();
+        removeTitleFromContents();
         groupTablesWithHeadings();
         markWideTables();
         //Measure again with the final fonts

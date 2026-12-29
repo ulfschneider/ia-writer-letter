@@ -79,6 +79,7 @@ _Letter_ is not only for letters. It works just as well for long text, like arti
 - avoid page breaks between two headings in a row
 - avoid that a wide table shrinks the whole letter in print, and moves the receiver out of the window
 - keep short tables on one page, together with their heading
+- leave the title of the text out of the table of contents
 - print the background of highlighted text and code
 - keep the distance between lines with footnote numbers, and show the numbers of footnotes in the size of their text
 - derive vertical spacing from the golden ratio, with more space around figures and below headings, and less around tables
