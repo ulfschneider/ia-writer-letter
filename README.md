@@ -59,6 +59,9 @@ _Letter_ is not only for letters. It works just as well for long text, like arti
 <td width="50%"><img src="/img/ia-writer-letter-elements-1.webp" alt="Page 1: the letter head with sender, date, and receiver, a heading, highlighted text, and nested lists."></td>
 <td width="50%"><img src="/img/ia-writer-letter-elements-2.webp" alt="Page 2: a numbered list, a quote inside a list, and a checklist."></td>
 </tr>
+</table>
+
+<table>
 <tr>
 <td width="50%"><img src="/img/ia-writer-letter-elements-3.webp" alt="Page 3: a table, footnote numbers, a quote with its source, and a definition list."></td>
 <td width="50%"><img src="/img/ia-writer-letter-elements-4.webp" alt="Page 4: code, keys, a painting with a caption, and the footnotes."></td>
