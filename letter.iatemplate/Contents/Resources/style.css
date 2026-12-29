@@ -280,7 +280,7 @@ li.task-list-item::before { content: none; }
     block-size: var(--box);
     margin-block: calc((1lh - var(--box)) / 2) 0;
     margin-inline: calc(-1 * var(--indent)) calc(var(--indent) - var(--box));
-    border: 1.5px solid var(--text-color);
+    border: 1px solid var(--text-color);
     border-radius: var(--box-radius);
     print-color-adjust: exact;
     -webkit-print-color-adjust: exact;
