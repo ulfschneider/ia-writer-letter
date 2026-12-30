@@ -7,10 +7,12 @@
 
 Letter is an [iA Writer template](https://ia.net/downloads#templates) for letters with properly positioned address fields. It also has styling for long text, making it suitable for general purpose writing.
 
+See the [changelog](CHANGELOG.md) for what is new in each version.
+
 ## Install
 
-1. [Download the template](https://github.com/ulfschneider/ia-writer-letter/archive/refs/heads/master.zip).
-2. Open the folder named <code>ia-writer-letter-master</code>.
+1. [Download the template](https://github.com/ulfschneider/ia-writer-letter/releases/latest/download/letter.iatemplate.zip).
+2. Unzip the file, if your browser has not done it already.
 3. Double-click on the _bundle_ named <code>letter.iatemplate</code>. The bundle will then be installed inside of iA Writer. Please refer to [iA-Writer-Templates](https://github.com/iainc/iA-Writer-Templates) for further information.
 
 ## A sample letter
@@ -78,7 +80,3 @@ Please file issues on the [GitHub page](https://github.com/ulfschneider/ia-write
 ## Made with the help of AI
 
 I created _Letter_ in 2021. Since version 1.1.0, I have worked with [Claude](https://claude.com), an AI assistant by Anthropic, on the code, the tests, the sample letters, and the text of this README. I made the design decisions, and checked the result in iA Writer and on paper.
-
-## Changelog
-
-The changes of each version are listed in the [changelog](CHANGELOG.md).

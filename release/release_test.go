@@ -224,11 +224,45 @@ func TestStopsWhenTheRepositoryIsNotReady(t *testing.T) {
 		r.write("new.txt", "")
 		r.refused("uncommitted changes", "yes")
 	})
-	t.Run("unpushed commit", func(t *testing.T) {
+	t.Run("commits missing here", func(t *testing.T) {
 		r := newRepo(t, published)
-		r.git("commit", "--quiet", "--allow-empty", "--message=Change")
-		r.refused("push or pull first", "yes")
+		r.git("commit", "--quiet", "--allow-empty", "--message=From another computer")
+		r.git("push", "--quiet", "origin", "master")
+		r.git("reset", "--quiet", "--hard", "HEAD~1")
+		r.git("commit", "--quiet", "--allow-empty", "--message=Change here")
+		r.refused("pull first", "yes")
 	})
+}
+
+func TestShowsAndPushesTheCommitsThatAreOnlyHere(t *testing.T) {
+	r := newRepo(t, published)
+	r.git("commit", "--quiet", "--allow-empty", "--message=Move the date")
+	head := r.git("rev-parse", "HEAD")
+
+	output, err := r.release("no")
+	if err == nil || !strings.Contains(output, "Move the date") {
+		t.Errorf("the commit is not shown: %s", output)
+	}
+	if strings.HasPrefix(r.git("ls-remote", "origin", "refs/heads/master"), head) {
+		t.Error("the commit is pushed without a yes")
+	}
+	if _, err := r.release("yes"); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.HasPrefix(r.git("ls-remote", "origin", "refs/heads/master"), head) {
+		t.Error("the commit is not pushed")
+	}
+}
+
+func TestStopsWhenSomethingIsCommittedWhileTheTestsRun(t *testing.T) {
+	r := newRepo(t, published)
+	r.duringTests = func() { r.git("commit", "--quiet", "--allow-empty", "--message=Not tested") }
+	if _, err := r.release("yes"); err == nil || !strings.Contains(err.Error(), "commits have changed") {
+		t.Errorf("got the error %v", err)
+	}
+	if tags := r.publishedTags(); tags != "" {
+		t.Errorf("published %s", tags)
+	}
 }
 
 func TestStopsWhenTheVersionIsUnclear(t *testing.T) {

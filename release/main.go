@@ -3,7 +3,7 @@
 //	go run ./release minor   makes the unreleased changes a new version (or major, patch)
 //	go run ./release         publishes the newest version of the changelog, if it has no tag yet
 //
-// It pushes a tag, and GitHub creates the release, see .github/workflows/release.yml.
+// It pushes your commits and a tag, and GitHub creates the release, see .github/workflows/release.yml.
 package main
 
 import (
@@ -58,7 +58,8 @@ func (r releaser) run(arguments []string) error {
 	}
 	step := strings.Join(arguments, "")
 
-	if err := r.checkRepository(); err != nil {
+	unpushed, err := r.checkRepository()
+	if err != nil {
 		return err
 	}
 	text, err := r.read(changelogFile)
@@ -96,15 +97,23 @@ func (r releaser) run(arguments []string) error {
 		return fmt.Errorf("the tests failed: %w", err)
 	}
 
-	fmt.Fprintf(r.out, "\nLetter %s\n\n%s\n\nPublish this version on GitHub? (yes/no) ", next.number, next.notes)
+	fmt.Fprintf(r.out, "\nLetter %s\n\n%s\n\n", next.number, next.notes)
+	if unpushed != "" {
+		fmt.Fprintf(r.out, "These commits are not on GitHub yet and will be pushed, too:\n%s\n\n", unpushed)
+	}
+	fmt.Fprint(r.out, "Publish this version on GitHub? (yes/no) ")
 	answer, _ := bufio.NewReader(r.in).ReadString('\n')
 	if strings.TrimSpace(answer) != "yes" {
 		return errors.New("you did not answer yes, nothing is changed")
 	}
 
-	// Again, because files can be edited while the tests run and the question waits
-	if err := r.checkRepository(); err != nil {
+	// Again, because there can be changes while the tests run and the question waits
+	now, err := r.checkRepository()
+	if err != nil {
 		return err
+	}
+	if now != unpushed {
+		return errors.New("the commits have changed since the tests started, run the command again")
 	}
 	if step != "" {
 		if err := r.commit(next.number, text, info); err != nil {
@@ -114,37 +123,34 @@ func (r releaser) run(arguments []string) error {
 	return r.publish(next)
 }
 
-// checkRepository makes sure that the tested files are the ones on GitHub
-func (r releaser) checkRepository() error {
+// checkRepository makes sure that everything is committed, and gives the commits
+// that are not on GitHub yet, one per line
+func (r releaser) checkRepository() (string, error) {
 	branch, err := r.git("branch", "--show-current")
 	if err != nil {
-		return err
+		return "", err
 	}
 	if branch != "master" {
-		return fmt.Errorf("you are on the branch %q instead of master", branch)
+		return "", fmt.Errorf("you are on the branch %q instead of master", branch)
 	}
 	changes, err := r.git("status", "--porcelain")
 	if err != nil {
-		return err
+		return "", err
 	}
 	if changes != "" {
-		return errors.New("there are uncommitted changes:\n" + changes)
+		return "", errors.New("there are uncommitted changes:\n" + changes)
 	}
 	if _, err := r.git("fetch", "--quiet", "--tags", "origin", "master"); err != nil {
-		return err
+		return "", err
 	}
-	local, err := r.git("rev-parse", "HEAD")
+	missing, err := r.git("log", "--format=%h %s", "HEAD..FETCH_HEAD")
 	if err != nil {
-		return err
+		return "", err
 	}
-	remote, err := r.git("rev-parse", "FETCH_HEAD")
-	if err != nil {
-		return err
+	if missing != "" {
+		return "", errors.New("GitHub has commits that are not here, pull first:\n" + missing)
 	}
-	if local != remote {
-		return errors.New("master is not the same as on GitHub, push or pull first")
-	}
-	return nil
+	return r.git("log", "--format=%h %s", "FETCH_HEAD..HEAD")
 }
 
 // choose gives the version to publish
