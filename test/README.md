@@ -20,7 +20,12 @@ The painting in `elements.html` is [The Monet Family in Their Garden at Argenteu
 ## Run all tests
 
 ```sh
-test/run.sh
+go test ./test
 ```
 
-This needs macOS with the Xcode command line tools. It also prints the pages to PDF and checks address positions, fold marks, and page breaks. The page margins are the header and footer heights from `Info.plist`, as in iA Writer.
+Add `-v` to see each test, or `-run Table` to run only the tests with _Table_ in their name.
+
+This needs [Go](https://go.dev), and a Mac with iA Writer in the Applications folder. The tests print the pages to PDF with WebKit, the engine of iA Writer, and check address positions, fold marks, and page breaks. The page margins are the header and footer heights from `Info.plist`, as in iA Writer.
+
+- `letter_darwin_test.go`: the tests
+- `webkit_darwin_test.go`: the functions to load a page in WebKit, print it, and read the PDF
