@@ -12,6 +12,8 @@ Until version 1.3.0, versions were named by their date.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-30
+
 ### Changed
 
 - show the en-dash of lists in bold
@@ -87,7 +89,8 @@ Until version 1.3.0, versions were named by their date.
 
 - correct the iA Quattro font reference for printing
 
-[unreleased]: https://github.com/ulfschneider/ia-writer-letter/compare/v1.3.1...HEAD
+[unreleased]: https://github.com/ulfschneider/ia-writer-letter/compare/v1.4.0...HEAD
+[1.4.0]: https://github.com/ulfschneider/ia-writer-letter/compare/v1.3.1...v1.4.0
 [1.3.1]: https://github.com/ulfschneider/ia-writer-letter/compare/v1.3.0...v1.3.1
 [1.3.0]: https://github.com/ulfschneider/ia-writer-letter/compare/323fcd1...v1.3.0
 [1.2.0]: https://github.com/ulfschneider/ia-writer-letter/compare/2e7f014...323fcd1
