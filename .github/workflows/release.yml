@@ -1,0 +1,27 @@
+# Creates the release for a version tag. The tag comes from: go run ./release
+# The tests have passed by then. They can't run here, because they need iA Writer.
+name: Release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: write # to create the release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the tag with its notes
+        run: git fetch --force origin "refs/tags/${TAG}:refs/tags/${TAG}"
+      - name: Pack the template
+        run: git archive --format=zip --output=letter.iatemplate.zip "$TAG" letter.iatemplate
+      - name: Create the release
+        run: |
+          git tag --list --format='%(contents:body)' "$TAG" > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" letter.iatemplate.zip --verify-tag --title "Letter ${TAG#v}" --notes-file "$RUNNER_TEMP/notes.md"
