@@ -12,6 +12,10 @@ Until version 1.3.0, versions were named by their date.
 
 ## [Unreleased]
 
+### Changed
+
+- show the en-dash of lists in bold
+
 ## [1.3.1] - 2026-12-30
 
 ### Changed

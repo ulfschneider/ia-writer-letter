@@ -261,7 +261,7 @@ ol > li::before {
     min-inline-size: var(--indent);
     margin-inline-start: calc(-1 * var(--indent));
 }
-ul > li::before { content: "–"; }
+ul > li::before { content: "–"; font-weight: bold; } /* a thicker stroke, same size */
 ol > li::before { content: counters(ol-counter, ".") ".\a0"; }
 
 dd { margin-inline-start: var(--indent); }
