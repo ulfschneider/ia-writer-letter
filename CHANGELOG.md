@@ -4,15 +4,15 @@ All notable changes to _Letter_ will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). For a template, the numbers mean:
 
-- **Major:** existing letters need changes, or the receiver moves to another place on the paper
-- **Minor:** something new, or a visible change of the design
+- **Major:** existing letters need changes, for example because a keyword like `@from` gets another name
+- **Minor:** something new, or a visible change of the design, like another place for the receiver
 - **Patch:** only bug fixes
 
-Until version 2.0.0, versions were named by their date.
+Until version 1.3.0, versions were named by their date.
 
 ## [Unreleased]
 
-## [2.0.0] - 2026-12-29
+## [1.3.0] - 2026-12-29
 
 ### Added
 
@@ -76,8 +76,8 @@ Until version 2.0.0, versions were named by their date.
 
 - correct the iA Quattro font reference for printing
 
-[unreleased]: https://github.com/ulfschneider/ia-writer-letter/compare/v2.0.0...HEAD
-[2.0.0]: https://github.com/ulfschneider/ia-writer-letter/compare/323fcd1...v2.0.0
+[unreleased]: https://github.com/ulfschneider/ia-writer-letter/compare/v1.3.0...HEAD
+[1.3.0]: https://github.com/ulfschneider/ia-writer-letter/compare/323fcd1...v1.3.0
 [1.2.0]: https://github.com/ulfschneider/ia-writer-letter/compare/2e7f014...323fcd1
 [1.1.0]: https://github.com/ulfschneider/ia-writer-letter/compare/1914e32...2e7f014
 [1.0.0]: https://github.com/ulfschneider/ia-writer-letter/tree/1914e32
