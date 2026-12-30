@@ -12,6 +12,11 @@ Until version 1.3.0, versions were named by their date.
 
 ## [Unreleased]
 
+### Changed
+
+- update the website of the author in the Info.plist of the template
+- update the images of the elements sample in the README, to show the current style of checkboxes and definition lists
+
 ## [1.3.0] - 2026-12-29
 
 ### Added
