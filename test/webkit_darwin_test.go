@@ -480,8 +480,8 @@ func wait[T any](t *testing.T, results <-chan T, what string) T {
 	case result := <-results:
 		return result
 	case <-time.After(timeout):
-		t.Fatalf("%s takes longer than %v", what, timeout)
-		panic("not reached")
+		// Ends all tests, because a late result would be taken for the one of the next page
+		panic(fmt.Sprintf("%s: %s takes longer than %v", t.Name(), what, timeout))
 	}
 }
 

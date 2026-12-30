@@ -4,7 +4,7 @@ All notable changes to _Letter_ will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html). For a template, the numbers mean:
 
-- **Major:** existing letters need changes, or are placed differently on the paper, like the receiver
+- **Major:** existing letters need changes, or the receiver moves to another place on the paper
 - **Minor:** something new, or a visible change of the design
 - **Patch:** only bug fixes
 

@@ -33,11 +33,12 @@ var withChanges = strings.Replace(published, "## [Unreleased]\n", "## [Unrelease
 type repo struct {
 	t              *testing.T
 	folder, origin string
-	testError      error // what the tests of the template give
+	testError      error  // what the tests of the template give
+	duringTests    func() // happens while they run
 }
 
 func newRepo(t *testing.T, changelog string) *repo {
-	r := &repo{t: t, folder: t.TempDir(), origin: t.TempDir()}
+	r := &repo{t: t, duringTests: func() {}, folder: t.TempDir(), origin: t.TempDir()}
 	t.Setenv("GIT_CONFIG_GLOBAL", os.DevNull)
 	r.git("init", "--quiet", "--initial-branch=master")
 	r.git("config", "user.name", "Lucy Letter")
@@ -95,7 +96,7 @@ func (r *repo) release(answer string, arguments ...string) (string, error) {
 		in:     strings.NewReader(answer + "\n"),
 		out:    &output,
 		today:  time.Date(2026, 12, 30, 0, 0, 0, 0, time.UTC),
-		test:   func() error { return r.testError },
+		test:   func() error { r.duringTests(); return r.testError },
 	}
 	err := command.run(arguments)
 	return output.String(), err
@@ -199,6 +200,19 @@ func TestStopsWhenATestFails(t *testing.T) {
 	r.refused("the receiver is outside of the window", "yes")
 }
 
+func TestKeepsEditsMadeWhileTheTestsRun(t *testing.T) {
+	r := newRepo(t, withChanges)
+	r.git("tag", "v1.0.0")
+	edited := withChanges + "edited"
+	r.duringTests = func() { r.write("CHANGELOG.md", edited) }
+	if _, err := r.release("yes", "minor"); err == nil || !strings.Contains(err.Error(), "uncommitted changes") {
+		t.Errorf("got the error %v", err)
+	}
+	if r.read("CHANGELOG.md") != edited {
+		t.Error("the edit is lost")
+	}
+}
+
 func TestStopsWhenTheRepositoryIsNotReady(t *testing.T) {
 	t.Run("another branch", func(t *testing.T) {
 		r := newRepo(t, published)
@@ -228,6 +242,11 @@ func TestStopsWhenTheVersionIsUnclear(t *testing.T) {
 	t.Run("unknown step", func(t *testing.T) { tagged(t, withChanges).refused("is not major, minor or patch", "yes", "big") })
 	t.Run("newest version not published", func(t *testing.T) { newRepo(t, published).refused("publish it first", "yes", "minor") })
 	t.Run("changes after a version without a tag", func(t *testing.T) { newRepo(t, withChanges).refused("move the unreleased changes", "yes") })
+	t.Run("the next version has a tag", func(t *testing.T) {
+		r := tagged(t, withChanges)
+		r.git("tag", "v1.1.0")
+		r.refused("v1.1.0 exists already", "yes", "minor")
+	})
 	t.Run("another version in Info.plist", func(t *testing.T) {
 		newRepo(t, strings.ReplaceAll(published, "1.0.0", "1.0.1")).refused("instead of 1.0.1", "yes")
 	})

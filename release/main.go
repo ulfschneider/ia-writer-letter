@@ -102,6 +102,10 @@ func (r releaser) run(arguments []string) error {
 		return errors.New("you did not answer yes, nothing is changed")
 	}
 
+	// Again, because files can be edited while the tests run and the question waits
+	if err := r.checkRepository(); err != nil {
+		return err
+	}
 	if step != "" {
 		if err := r.commit(next.number, text, info); err != nil {
 			return err
@@ -149,7 +153,8 @@ func (r releaser) choose(log changelog, step string) (version, error) {
 	if err != nil {
 		return version{}, err
 	}
-	switch tagged := tag != ""; {
+	tagged := tag != ""
+	switch {
 	case !tagged && log.unreleased != "":
 		return version{}, fmt.Errorf("version %s has no tag yet, move the unreleased changes there", log.newest.number)
 	case !tagged && step != "":
@@ -162,7 +167,16 @@ func (r releaser) choose(log changelog, step string) (version, error) {
 		return version{}, errors.New("there are unreleased changes, add major, minor or patch to the command")
 	}
 	number, err := log.next(step)
-	return version{number: number, notes: log.unreleased}, err
+	if err != nil {
+		return version{}, err
+	}
+	if tag, err = r.git("tag", "--list", "v"+number); err != nil {
+		return version{}, err
+	}
+	if tag != "" {
+		return version{}, fmt.Errorf("the tag %s exists already, but the changelog does not have this version", tag)
+	}
+	return version{number: number, notes: log.unreleased}, nil
 }
 
 func (r releaser) commit(number, changelog, info string) error {
