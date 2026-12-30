@@ -77,48 +77,8 @@ Please file issues on the [GitHub page](https://github.com/ulfschneider/ia-write
 
 ## Made with the help of AI
 
-I created _Letter_ in 2021. Since version 2026-12-27, I have worked with [Claude](https://claude.com), an AI assistant by Anthropic, on the code, the tests, the sample letters, and the text of this README. I made the design decisions, and checked the result in iA Writer and on paper.
+I created _Letter_ in 2021. Since version 1.1.0, I have worked with [Claude](https://claude.com), an AI assistant by Anthropic, on the code, the tests, the sample letters, and the text of this README. I made the design decisions, and checked the result in iA Writer and on paper.
 
 ## Changelog
 
-### Version 2026-12-29
-
-- load the fonts from iA Writer, so they do not have to be installed for printing
-- fix a bug that split sender and receiver lines at an ampersand
-- remove the empty definition lists that were left in the text after building the letter head
-- start the text at the same place for short and long receiver addresses, below the first fold
-- keep long receiver lines inside the window of the envelope
-- print two fold marks on the first page of letters with a receiver
-- derive the indentation of lists and quotes from the line height, so that list numbers with two digits fit
-- start the numbers of a list in a quote at 1, also after another numbered list
-- avoid page breaks between two headings in a row
-- avoid that a wide table shrinks the whole letter in print, and moves the receiver out of the window
-- keep short tables on one page, together with their heading
-- leave the title of the text out of the table of contents
-- print the background of highlighted text and code
-- keep the distance between lines with footnote numbers, and show the numbers of footnotes in the size of their text
-- derive vertical spacing from the golden ratio, with more space around figures and below headings, and less around tables
-- show captions and the source of a quote in the monospace font, in the smaller size of tables
-- separate paragraphs in quotes by half a line instead of an indentation
-- show separators as three small asterisks in the color of the text
-- show keys in the system font, which has all key symbols, centered in their box
-- reduce the bottom margin to the size of the top margin, for more text on a page
-
-### Version 2026-12-28
-
-- avoid an empty last page when printing
-- fix a bug that made headings larger than the text
-- align vertical spacing to the line height of the text, with headings closer to their text and less space around tables
-- align the spacing of definition lists with other lists
-
-### Version 2026-12-27
-
-- avoid page breaks splitting headings from following text lines
-- updated definition-list syntax examples to comply with iA Writer's stricter rules
-- fix a bug and improve checklist-rendering
-- improve table styling
-- fix a bug in ordered list rendering
-
-### Version 2026-04-04
-
-- correct the iA Quattro font reference for printing
+The changes of each version are listed in the [changelog](CHANGELOG.md).
