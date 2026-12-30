@@ -3,7 +3,7 @@
 //	go run ./release minor   makes the unreleased changes a new version (or major, patch)
 //	go run ./release         publishes the newest version of the changelog, if it has no tag yet
 //
-// It pushes your commits and a tag, and GitHub creates the release, see .github/workflows/release.yml.
+// It pushes your commits and a tag, and GitHub creates the release. See RELEASING.md.
 package main
 
 import (
